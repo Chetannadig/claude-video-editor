@@ -79,17 +79,17 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
 /* ---------- 3. Korean: a giant wheel swings each dish up ---------- */
 {const S=$("#s3"); show(S,T.s3-.3,T.s4+.35);
  const big=text(S,"GO|KOREAN",{y:760,size:212}); big.style.lineHeight="1.02"; rise(tl,big,T.s3+.12,{s:.035,d:.6}); tl.fromTo(big,{scale:1},{scale:1.05,duration:1.1,ease:"none"},T.s3+.5);
- drop(tl,big,19.36,{s:.012,d:.24});
+ drop(tl,big,19.18,{s:.008,d:.2});
  new Burst(S,["g-chilli","p-red","p-orange","g-chilli","p-gold"],{x:540,y:980,n:22,seed:5,v:[900,1500],g:1500,size:[60,150],life:1.3,z:6,blur:5}).go(tl,T.s3+.3);
  const disc=el(S,"a disc",{width:"800px",height:"800px",zIndex:0,background:"#FFE0D6"}); gsap.set(disc,{x:140,y:600,scale:0}); tl.to(disc,{scale:1,duration:.6,ease:"back.out(1.3)"},19.3);
  const W=el(S,"a",{width:"0px",height:"0px",zIndex:3}); gsap.set(W,{x:540,y:2300,rotation:72});
- const D=[["f1",830,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6"],["f2",470,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9"],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
+ const D=[["f1",1040,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6",147,1290],["f2",470,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9"],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
  const shd=el(S,"a sh",{width:"760px",height:"110px",zIndex:1}); gsap.set(shd,{x:160,y:1330,opacity:0}); tl.to(shd,{opacity:1,duration:.3},19.7);
  const r3=D.map(d=>new Ring(S,d[5],{x:540,y:1200,s:1000,tilt:72,o:0,z:[2,5]}));
- D.forEach((d,i)=>{const h=el(W,"a",{width:"0px",height:"0px"}); gsap.set(h,{rotation:i*62}); const e=img(h,d[0],{w:d[1],x:0,y:-1290});
+ D.forEach((d,i)=>{const h=el(W,"a",{width:"0px",height:"0px"}); gsap.set(h,{rotation:i*62}); const e=img(h,d[0],{w:d[1],x:d[7]||0,y:-1290});
   const a=d[4]; tl.to(W,{rotation:-i*62,duration:.62,ease:"back.out(1.15)"},a-.3); if(i)tl.to(disc,{backgroundColor:d[6],duration:.3},a-.2);
   tl.fromTo(e,{scale:.72},{scale:1,duration:.6,ease:"back.out(1.6)"},a-.22).to(e,{scale:1.05,rotation:i===1?3:-2,duration:(D[i+1]?D[i+1][4]:25.5)-a-.62,ease:"none"},a+.4);
-  const r=r3[i],z=D[i+1]?D[i+1][4]-.3:25.35; tl.set(r,{o:1},a-.16).fromTo(r,{s:240,roll:20,y:1420},{s:1000,roll:-7,y:1200,duration:.5,ease:"back.out(1.4)",immediateRender:false},a-.16).to(r,{roll:7,tilt:66,duration:z-a-.4,ease:"sine.inOut"},a+.36).to(r,{s:160,y:900,duration:.22,ease:"power2.in"},z-.2).set(r,{o:0},z+.02);
+  const r=r3[i],z=D[i+1]?D[i+1][4]-.3:25.35; tl.set(r,{o:1},a-.16).fromTo(r,{s:240,roll:20,y:1480},{s:1000,roll:-7,y:d[8]||1200,duration:.5,ease:"back.out(1.4)",immediateRender:false},a-.16).to(r,{roll:7,tilt:66,duration:z-a-.4,ease:"sine.inOut"},a+.36).to(r,{s:160,y:900,duration:.22,ease:"power2.in"},z-.2).set(r,{o:0},z+.02);
   new Burst(S,i===1?["p-gold","p-orange","g-paneer"]:i?["p-red","g-chilli","g-capsicum"]:["g-chilli","p-red","p-orange"],{x:540,y:1160,n:16,seed:40+i,v:[800,1500],g:2200,size:[40,110],life:1.1,spread:170,z:i===1?2:6}).go(tl,a);
   const n=text(S,d[2],{y:398,size:94}),s=el(S,"sub",{top:"510px",zIndex:5}); s.textContent=d[3]; rise(tl,n,a-.08,{s:.014,d:.42}); tl.fromTo(s,{opacity:0,y:22},{opacity:1,y:0,duration:.3,ease:"power3.out"},a+.14); const x=D[i+1]?D[i+1][4]-.26:25.38; drop(tl,n,x-.06,{s:.004,d:.2}); tl.to(s,{opacity:0,y:-18,duration:.18},x-.04)});
  tl.to(W,{rotation:-124-60,duration:.5,ease:"power3.in"},25.32).to([disc,shd],{scale:0,duration:.35,ease:"power3.in"},25.38);
@@ -116,25 +116,25 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 5. burger and sandwich, layer by layer ---------- */
 {const S=$("#s5"); show(S,T.s5-.2,T.s6+.35);
- const disc=el(S,"a disc",{width:"760px",height:"760px",zIndex:0,background:"#FFEBC2"}); gsap.set(disc,{x:160,y:640,scale:0}); tl.to(disc,{scale:1,duration:.5,ease:"back.out(1.5)"},T.s5-.1).to(disc,{backgroundColor:"#DEF4CF",duration:.3},31.95);
+ const disc=el(S,"a disc",{width:"760px",height:"760px",zIndex:0,background:"#FFEBC2"}); gsap.set(disc,{x:160,y:700,scale:0}); tl.to(disc,{scale:1,duration:.5,ease:"back.out(1.5)"},T.s5-.1).to(disc,{backgroundColor:"#DEF4CF",duration:.3},31.95);
  const h1=text(S,"Stacked high",{y:396,size:116}),h2=text(S,"Layer by layer",{y:396,size:112}); rise(tl,h1,30.72); drop(tl,h1,31.72); rise(tl,h2,32.9); 
  const stack=(key,scale,xs)=>{const M=LAYERS[key],g=el(S,"a",{width:"0px",height:"0px",zIndex:4}),n=M.length; const e=M.map((m,i)=>{const q=img(g,m.k,{w:m.w*scale,x:m.dx*scale,y:0,z:20-i});q.shut=m.shut*scale-q.H/2;q.open=m.open*scale-q.H/2;return q});return{g,e,n}};
  const B=stack("burger",LSC.burger), W=stack("sandwich",LSC.sandwich);
- const s1=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}),s2=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}); gsap.set([s1,s2],{x:220,y:1356,scale:0});
- const flag=x=>{const f=img(S,"flag",{h:330,x:540,y:x,b:1,z:3});gsap.set(f,{rotation:0});return f};
+ const s1=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}),s2=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}); gsap.set([s1,s2],{x:220,y:1398,scale:0});
+ const flag=x=>{const f=img(S,"flag",{h:235,x:540,y:x,b:1,z:3});gsap.set(f,{rotation:0});return f};
  /* burger: layers rain down and squash together */
- gsap.set(B.g,{x:540,y:1000}); tl.to(s1,{scale:1,duration:.4},30.05);
+ gsap.set(B.g,{x:540,y:1080}); tl.to(s1,{scale:1,duration:.4},30.05);
  [...B.e].reverse().forEach((e,i)=>{const a=30.02+i*.13; tl.fromTo(e,{y:-1500,rotation:i%2?16:-16},{y:e.shut,rotation:0,duration:.34,ease:"power2.in"},a).to(e,{scaleY:.86,scaleX:1.05,duration:.06},a+.34).to(e,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1.2,.5)"},a+.4)});
  const f1=flag(LAYERS.flagB), f2=flag(LAYERS.flagS); const fy=e=>gsap.getProperty(e,"y");
  const q1=fy(f1),q2=fy(f2); tl.fromTo(f1,{y:q1-900,opacity:0},{y:q1,opacity:1,duration:.3,ease:"power3.in"},31.0).to(f1,{rotation:5,duration:.08},31.3).to(f1,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},31.38);
  /* it opens for a beat, then swaps for the sandwich */
- const rb=new Ring(S,"magenta",{x:540,y:1240,s:200,tilt:70,o:0,z:[2,6]}); tl.set(rb,{o:1},31.0).to(rb,{s:860,duration:.45,ease:"back.out(1.6)"},31.0).to(rb,{roll:-8,duration:.7},31.45).to(rb,{y:800,s:20,duration:.25,ease:"power2.in"},31.86).set(rb,{o:0},32.12);
+ const rb=new Ring(S,"magenta",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,6]}); tl.set(rb,{o:1},31.0).to(rb,{s:860,duration:.45,ease:"back.out(1.6)"},31.0).to(rb,{roll:-8,duration:.7},31.45).to(rb,{y:800,s:20,duration:.25,ease:"power2.in"},31.86).set(rb,{o:0},32.12);
  tl.to([B.g,f1],{x:"-=1100",rotation:-25,duration:.42,ease:"power3.in"},31.72).to(s1,{scale:0,duration:.3},31.72);
- gsap.set(W.g,{x:540,y:1000}); tl.to(s2,{scale:.8,opacity:.7,duration:.4},32.05);
+ gsap.set(W.g,{x:540,y:1080}); tl.to(s2,{scale:.8,opacity:.7,duration:.4},32.05);
  W.e.forEach((e,i)=>{tl.fromTo(e,{x:"+="+(i%2?1100:-1100),y:e.open,rotation:i%2?50:-50},{x:"+=0",y:e.open,rotation:i%2?3:-3,duration:.55,ease:"back.out(1.25)"},31.88+i*.05);tl.to(e,{y:e.open+(i%2?14:-14),duration:.6,ease:"sine.inOut"},32.7)});
  [...W.e].reverse().forEach((e,i)=>{const a=33.12+i*.1;tl.to(e,{y:e.shut,rotation:0,duration:.24,ease:"power3.in"},a).to(e,{scaleY:.88,duration:.05},a+.24).to(e,{scaleY:1,duration:.25,ease:"elastic.out(1.1,.5)"},a+.29)}); tl.to(s2,{scale:1,opacity:1,duration:.5},33.2);
  const ez=33.12+W.n*.1+.2; tl.fromTo(f2,{y:q2-900,opacity:0},{y:q2,opacity:1,duration:.26,ease:"power3.in"},ez).to(f2,{rotation:-5,duration:.08},ez+.26).to(f2,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},ez+.34);
- const rs=new Ring(S,"cyan",{x:540,y:1240,s:200,tilt:70,o:0,z:[2,30]}); tl.set(rs,{o:1},ez).to(rs,{s:880,duration:.4,ease:"back.out(1.6)"},ez).to(rs,{roll:8,duration:.5},ez+.4).to(rs,{s:1,duration:.25,ease:"power2.in"},T.s6-.3).set(rs,{o:0},T.s6-.04);
+ const rs=new Ring(S,"cyan",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,30]}); tl.set(rs,{o:1},ez).to(rs,{s:880,duration:.4,ease:"back.out(1.6)"},ez).to(rs,{roll:8,duration:.5},ez+.4).to(rs,{s:1,duration:.25,ease:"power2.in"},T.s6-.3).set(rs,{o:0},T.s6-.04);
  new Burst(S,["g-basil","g-tomato","g-capsicum","g-paneer"],{x:540,y:1080,n:16,seed:71,v:[800,1300],g:2000,size:[50,110],life:1,spread:200,z:2}).go(tl,30.95);
  new Burst(S,["g-mint","g-tomato","g-paneer","g-basil"],{x:540,y:1080,n:16,seed:72,v:[800,1300],g:2000,size:[50,110],life:1,spread:200,z:2}).go(tl,ez);
  drop(tl,h2,T.s6-.3); tl.to([W.g,f2],{y:"+=1300",duration:.36,ease:"power3.in"},T.s6-.3).to([disc,s2],{scale:0,duration:.32,ease:"power3.in"},T.s6-.28);
