@@ -1,0 +1,46 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#scoops-head{top:264px;font-size:96px}
+.scoops-strip{position:absolute;left:-20px;width:1120px;height:410px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.scoops-strip img{position:absolute;left:0;display:block}
+.scoops-l{position:absolute;left:-20px;width:1120px;height:4px;background:linear-gradient(90deg,#8F6E33,#F0D9A0 50%,#8F6E33)}
+#scoops-names{top:1364px;height:56px}#scoops-names>div{font-size:36px;letter-spacing:.2em;text-indent:.2em;line-height:56px}
+.scoops-d{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C9A45C;margin:0 30px 6px 22px}
+</style>
+<div id="root" data-composition-id="scoops" data-width="1080" data-height="1920">
+  <div class="bsc-gold" id="scoops-gold"></div>
+  <div class="bsc-scene" id="scoops-scene">
+    <div class="bsc-bg"></div><svg class="bsc-svg" id="scoops-rays" style="opacity:.16"></svg><div class="bsc-fill" id="scoops-dust"></div>
+    <div class="bsc-fill" id="scoops-a" data-layout-allow-overflow>
+      <div class="scoops-strip" style="top:436px"><img id="scoops-i1" src="assets/img/crop-scoops-natural.jpg" alt="Tender Coconut, Sapota, Kaju Draksh, Afghani Dry Fruit and Jackfruit scoops" style="top:-12px;width:1452px"></div>
+      <div class="scoops-l" style="top:426px"></div><div class="scoops-l" style="top:852px"></div>
+    </div>
+    <div class="bsc-fill" id="scoops-b" data-layout-allow-overflow>
+      <div class="scoops-strip" style="top:896px"><img id="scoops-i2" src="assets/img/crop-scoops-classic.jpg" alt="Strawberry, Rajbhog, Chocolate and Vanilla scoops" style="top:0;width:1420px"></div>
+      <div class="scoops-l" style="top:886px"></div><div class="scoops-l" style="top:1312px"></div>
+    </div>
+    <div class="bsc-head" id="scoops-head"><span class="bsc-ln"><em>Scoops</em> and sundaes</span></div>
+    <div class="bsc-roll" id="scoops-names"><div class="bsc-lab" id="scoops-n1">Tender Coconut<span class="scoops-d"></span>Sapota</div><div class="bsc-lab" id="scoops-n2">Jackfruit<span class="scoops-d"></span>Rajbhog</div></div>
+    <div class="bsc-rule" id="scoops-rule" style="left:240px;top:1446px;width:600px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true});
+  BSC.archWipe(tl,"#scoops-gold","#scoops-scene");
+  BSC.rays(tl,"#scoops-rays",540,870,300,1300,3.5);
+  BSC.drift(tl,"#scoops-dust",83,3.5,{pearls:8});
+  BSC.rise(tl,"#scoops-head",.3,{stagger:.015});
+  tl.fromTo("#scoops-a",{x:-1180},{x:0,duration:.8,ease:"expo.out"},.2);
+  tl.fromTo("#scoops-b",{x:1180},{x:0,duration:.8,ease:"expo.out"},.38);
+  tl.fromTo("#scoops-i1",{x:0},{x:-332,duration:1.7,ease:"power2.inOut"},1.1);
+  tl.fromTo("#scoops-i2",{x:-290},{x:-10,duration:1.9,ease:"power2.inOut"},1.0);
+  tl.fromTo("#scoops-n1",{yPercent:110},{yPercent:0,duration:.45,ease:"expo.out"},.6);
+  BSC.rule(tl,"#scoops-rule",.8);
+  tl.to("#scoops-n1",{yPercent:-110,duration:.2,ease:"power2.in"},1.8);
+  tl.fromTo("#scoops-n2",{yPercent:110},{yPercent:0,duration:.45,ease:"expo.out"},2.0);
+  window.__timelines["scoops"]=tl;
+})();
+</script>
+</template>

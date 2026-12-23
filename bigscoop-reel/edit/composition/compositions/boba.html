@@ -1,0 +1,61 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#boba-head{top:262px;font-size:116px}
+#boba-card{left:202px;top:476px;width:676px;height:800px;border-radius:338px 338px 0 0}
+#boba-card .bsc-frame{border-radius:324px 324px 0 0}
+.boba-pos{left:0;top:-101px;width:676px;height:901px}
+#boba-pop{left:202px;top:413px;width:676px;height:901px}
+#boba-pop img{left:27.583%;top:6.25%;width:40.917%}
+.boba-row{position:absolute;left:300px;height:44px;width:640px}
+.boba-row svg{position:absolute;left:0;top:0;overflow:visible}
+.boba-row .bsc-lab{position:absolute;left:66px;top:0;line-height:44px}
+</style>
+<div id="root" data-composition-id="boba" data-width="1080" data-height="1920">
+  <div class="bsc-gold" id="boba-gold"></div>
+  <div class="bsc-scene" id="boba-scene">
+    <img class="bsc-blur" src="assets/img/berry-boba-fizz-blur.jpg" alt="">
+    <img class="bsc-blur" id="boba-blur2" src="assets/img/matcha-shake-blur.jpg" alt="">
+    <div class="bsc-shade"></div>
+    <svg class="bsc-svg" id="boba-rays" style="opacity:.13"></svg>
+    <div class="bsc-fill" id="boba-dust"></div>
+    <div class="bsc-fill" id="boba-hero">
+      <svg class="bsc-svg" id="boba-arches"></svg>
+      <div class="bsc-card" id="boba-card">
+        <div class="bsc-ph boba-pos boba-cam"><img class="full" src="assets/img/berry-boba-fizz.jpg" alt="Berry popping boba fizz"></div>
+        <div class="bsc-fill" id="boba-second"><div class="bsc-ph boba-pos boba-cam2" style="top:-63px"><img class="full" src="assets/img/matcha-shake.jpg" alt="Matcha boba drink"></div></div>
+        <div class="bsc-vig"></div><div class="bsc-frame"></div>
+      </div>
+      <div class="bsc-ph" id="boba-pop"><img src="assets/img/matcha-shake-cut.png" alt=""></div>
+    </div>
+    <div class="bsc-head" id="boba-head"><span class="bsc-ln"><em>Boba,</em> your way</span></div>
+    <div class="boba-row" style="top:1312px"><svg width="44" height="44"><circle class="boba-c" cx="22" cy="22" r="19" pathLength="100"></circle><path class="boba-t" d="M13 23l7 7 12-15" pathLength="100"></path></svg><div class="bsc-lab">Milk Boba</div></div>
+    <div class="boba-row" style="top:1372px"><svg width="44" height="44"><circle class="boba-c" cx="22" cy="22" r="19" pathLength="100"></circle><path class="boba-t" d="M13 23l7 7 12-15" pathLength="100"></path></svg><div class="bsc-lab">Popping Boba Fizz</div></div>
+    <div class="boba-row" style="top:1432px"><svg width="44" height="44"><circle class="boba-c" cx="22" cy="22" r="19" pathLength="100"></circle><path class="boba-t" d="M13 23l7 7 12-15" pathLength="100"></path></svg><div class="bsc-lab">Boba Slush</div></div>
+  </div>
+</div>
+<style>.boba-c,.boba-t{fill:none;stroke:#C9A45C;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:112}.boba-t{stroke:#F7F0E3;stroke-width:4}</style>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true}), q=(s)=>gsap.utils.toArray(s);
+  BSC.archWipe(tl,"#boba-gold","#boba-scene");
+  BSC.rays(tl,"#boba-rays",540,860,380,1300,5.9);
+  BSC.drift(tl,"#boba-dust",23,5.9,{pearls:9});
+  tl.fromTo("#boba-hero",{y:900},{y:0,duration:1.0,ease:"expo.out"},.12);
+  BSC.arches(tl,"#boba-arches",{x:202,y:476,w:676,h:800},.55);
+  BSC.rise(tl,"#boba-head",.45);
+  tl.fromTo(".boba-cam",{scale:1,x:0},{scale:1.08,x:8,transformOrigin:"47% 97%",duration:3.0,ease:"none"},.2);
+  /* series names tick in on the beat */
+  q(".boba-row").forEach((r,i)=>{const t=1.1+i*.6,c=r.querySelector(".boba-c"),k=r.querySelector(".boba-t"),l=r.querySelector(".bsc-lab");
+    tl.to(c,{strokeDashoffset:0,autoRound:false,duration:.4,ease:"power2.out"},t);
+    tl.to(k,{strokeDashoffset:0,autoRound:false,duration:.3,ease:"power2.out"},t+.22);
+    tl.fromTo(l,{clipPath:"inset(0% 100% 0% 0%)",x:-18},{clipPath:"inset(0% -2% 0% 0%)",x:0,duration:.6,ease:"expo.out"},t+.08);});
+  /* 5.4 s: matcha rises inside the arch, its cream breaks out over the top */
+  tl.fromTo("#boba-second",{clipPath:"inset(100% 12% 0% 12% round 260px 260px 0px 0px)"},{clipPath:"inset(0% 0% 0% 0% round 0px 0px 0px 0px)",duration:.45,ease:"power2.inOut"},2.4);
+  tl.fromTo("#boba-blur2",{opacity:0},{opacity:1,duration:.5,ease:"power1.inOut"},2.4);
+  tl.fromTo("#boba-pop",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(-6% 0% 0% 0%)",duration:.5,ease:"power3.out"},2.55);
+  tl.fromTo([".boba-cam2","#boba-pop"],{scale:1},{scale:1.04,transformOrigin:"48% 94%",duration:3.3,ease:"none"},2.4);
+  window.__timelines["boba"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,61 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#bites-head{top:264px;font-size:96px}
+.bites-card{left:200px;top:428px;width:680px;height:907px;border-radius:50% 50% 0 0/13% 13% 0 0}
+.bites-card .bsc-frame{border-radius:50% 50% 0 0/12.4% 12.4% 0 0}
+.bites-card .bsc-ph{left:0;top:0;width:100%;height:100%}
+.bites-dim{position:absolute;inset:0;background:#1B0F24}
+#bites-pips{position:absolute;left:400px;top:1462px;width:280px;height:6px}
+.bites-pip{position:absolute;top:0;width:48px;height:5px;border-radius:3px;background:rgba(201,164,92,.28);overflow:hidden}
+.bites-pip i{position:absolute;inset:0;background:#E9CF92;display:block}
+</style>
+<div id="root" data-composition-id="bites" data-width="1080" data-height="1920">
+  <div class="bsc-fill" id="bites-scene" style="background:#1B0F24">
+    <img class="bsc-blur bites-bg" src="assets/img/momos-red-sauce-blur.jpg" alt=""><img class="bsc-blur bites-bg" src="assets/img/momos-plate-blur.jpg" alt=""><img class="bsc-blur bites-bg" src="assets/img/ramen-corndog-blur.jpg" alt=""><img class="bsc-blur bites-bg" src="assets/img/loaded-fries-blur.jpg" alt=""><img class="bsc-blur bites-bg" src="assets/img/paneer-starter-blur.jpg" alt="">
+    <div class="bsc-shade"></div>
+    <svg class="bsc-svg" id="bites-rays" style="opacity:.13"></svg><div class="bsc-fill" id="bites-dust"></div>
+    <div class="bsc-fill" id="bites-deck" data-layout-allow-overflow>
+      <div class="bsc-card bites-card"><div class="bsc-ph"><img class="full" src="assets/img/paneer-starter.jpg" alt="Paneer starter"></div><div class="bsc-vig"></div><div class="bsc-frame"></div><div class="bites-dim"></div></div>
+      <div class="bsc-card bites-card"><div class="bsc-ph"><img class="full" style="top:-11%" src="assets/img/loaded-fries.jpg" alt="Loaded fries"></div><div class="bsc-vig"></div><div class="bsc-frame"></div><div class="bites-dim"></div></div>
+      <div class="bsc-card bites-card"><div class="bsc-ph"><img class="full" src="assets/img/ramen-corndog.jpg" alt="Ramen corn dog"></div><div class="bsc-vig"></div><div class="bsc-frame"></div><div class="bites-dim"></div></div>
+      <div class="bsc-card bites-card"><div class="bsc-ph"><img class="full" src="assets/img/momos-plate.jpg" alt="Momos with dips"></div><div class="bsc-vig"></div><div class="bsc-frame"></div><div class="bites-dim"></div></div>
+      <div class="bsc-card bites-card" style="left:285px;width:510px;border-radius:50% 50% 0 0/8% 8% 0 0"><div class="bsc-ph"><img class="full" src="assets/img/momos-red-sauce.jpg" alt="Momos in red sauce"></div><div class="bsc-vig"></div><div class="bsc-frame" style="border-radius:50% 50% 0 0/7.6% 7.6% 0 0"></div><div class="bites-dim"></div></div>
+    </div>
+    <div class="bsc-head" id="bites-head"><span class="bsc-ln">Bites worth <em>sharing</em></span></div>
+    <div class="bsc-roll" style="top:1374px"><div class="bsc-lab bites-n">Momos</div><div class="bsc-lab bites-n">Momos</div><div class="bsc-lab bites-n">Corn Dogs</div><div class="bsc-lab bites-n">Fries</div><div class="bsc-lab bites-n">From our kitchen</div></div>
+    <div id="bites-pips"><div class="bites-pip" style="left:0"><i></i></div><div class="bites-pip" style="left:58px"><i></i></div><div class="bites-pip" style="left:116px"><i></i></div><div class="bites-pip" style="left:174px"><i></i></div><div class="bites-pip" style="left:232px"><i></i></div></div>
+  </div>
+  <div class="bsc-band" id="bites-band"></div>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true}), q=(s)=>gsap.utils.toArray(s);
+  const cards=q(".bites-card").reverse(), bg=q(".bites-bg"), names=q(".bites-n"), pips=q(".bites-pip i");
+  BSC.sweep(tl,"#bites-band","#bites-scene",0);
+  BSC.rays(tl,"#bites-rays",540,880,380,1300,7.1);
+  BSC.drift(tl,"#bites-dust",71,7.1,{pearls:9});
+  BSC.rise(tl,"#bites-head",.25,{stagger:.015});
+  /* cuts land at 0.2, 1.4, 2.6, 3.8, 5.0 (global 16.8, 18.0, 19.2, 20.4, 21.6) */
+  const cut=[.2,1.4,2.6,3.8,5.0], rot=[0,4,-4,5,-5], ox=[0,26,-26,34,-34];
+  cards.forEach((c,i)=>{
+    const dim=c.querySelector(".bites-dim"), ph=c.querySelector(".bsc-ph");
+    if(i===0){ tl.fromTo(c,{y:1300,rotation:-7},{y:0,rotation:0,duration:.8,ease:"expo.out"},.1); tl.set(dim,{opacity:0},0); }
+    else {
+      tl.fromTo(c,{y:1300,x:ox[i],rotation:rot[i],scale:.95},{y:0,x:ox[i],rotation:rot[i],scale:.95,duration:.8,ease:"expo.out",immediateRender:true},.2+i*.05);
+      tl.fromTo(dim,{opacity:.62},{opacity:0,duration:.3,ease:"power2.out"},cut[i]-.12);
+      tl.to(c,{x:0,rotation:0,scale:1,duration:.55,ease:"expo.out"},cut[i]-.1);
+    }
+    if(i<4) tl.to(c,{x:(i%2?1:-1)*1250,y:-60,rotation:(i%2?1:-1)*20,duration:.36,ease:"power2.in"},cut[i+1]-.24);
+    /* dishes that touch the photo edge pull back to full width; the rest push in */
+    const edge=i<2||i===4||i===3;
+    tl.fromTo(ph,{scale:edge?1.05:1},{scale:edge?1:1.05,transformOrigin:"50% 50%",duration:i===4?1.9:1.25,ease:edge?"power2.out":"none"},cut[i]-.15);
+    if(i) tl.fromTo(bg[i],{opacity:0},{opacity:1,duration:.35,ease:"power1.inOut"},cut[i]-.15);
+    tl.fromTo(names[i],{yPercent:110},{yPercent:0,duration:.45,ease:"expo.out"},cut[i]+(i?.04:.55));
+    if(i<4) tl.to(names[i],{yPercent:-110,duration:.18,ease:"power2.in"},cut[i+1]-.16);
+    tl.fromTo(pips[i],{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:i===4?1.6:1.2,ease:"none"},cut[i]);
+  });
+  window.__timelines["bites"]=tl;
+})();
+</script>
+</template>

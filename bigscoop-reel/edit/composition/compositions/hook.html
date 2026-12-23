@@ -1,0 +1,41 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#hook-eyebrow{left:0;width:1080px;top:262px;position:absolute;text-align:center;font-size:44px;letter-spacing:.3em;text-indent:.3em;color:#C9A45C}
+#hook-head{top:1146px;font-size:112px}
+#hook-plaque{left:195px;top:580px}
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+  <div class="bsc-scene">
+    <div class="bsc-bg"></div>
+    <svg class="bsc-svg" id="hook-rays" style="opacity:.16"></svg>
+    <div class="bsc-fill" id="hook-dust"></div>
+    <svg class="bsc-svg">
+      <circle id="hook-ring" cx="540" cy="730" r="385" fill="rgba(18,8,26,.45)" stroke="#C9A45C" stroke-width="5" pathLength="100" stroke-linecap="round" transform="rotate(-90 540 730)" style="stroke-dasharray:100 120;stroke-dashoffset:78"></circle>
+      <g id="hook-dash"><circle cx="540" cy="730" r="406" fill="none" stroke="#C9A45C" stroke-width="3" stroke-dasharray="2 23.51" stroke-linecap="round" opacity=".7"></circle></g>
+    </svg>
+    <div class="bsc-fill" id="hook-pearls"></div>
+    <div class="bsc-plaque" id="hook-plaque"><img id="hook-logo" src="assets/logo/logo-transparent.png" alt="Big Scoop Cafe, House of Boba And Coffee"></div>
+    <div class="bsc-roll" style="top:236px;height:80px"><div id="hook-eyebrow" class="bsc-lab" style="left:0;top:0;width:960px;line-height:80px;font-size:44px;letter-spacing:.3em;text-indent:.3em">Shivamogga,</div></div>
+    <div class="bsc-head" id="hook-head"><span class="bsc-ln">Your scoop of</span><span class="bsc-ln"><em>happy</em> is here</span></div>
+    <div class="bsc-rule" id="hook-rule" style="left:330px;top:1428px;width:420px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true});
+  BSC.rays(tl,"#hook-rays",540,730,440,1250,3.3);
+  BSC.drift(tl,"#hook-dust",11,3.3,{pearls:5});
+  tl.to("#hook-ring",{strokeDashoffset:0,autoRound:false,duration:1.0,ease:"power2.inOut"},0);
+  tl.fromTo("#hook-dash",{rotation:0,svgOrigin:"540 730"},{rotation:22,svgOrigin:"540 730",duration:3.3,ease:"none"},0);
+  /* pearls are already mid-fall on frame 1, then settle in the bowl of the ring */
+  BSC.pearls(tl,"#hook-pearls",{n:30,seed:7,cx:540,cy:730,R:380,r:[27,37],spread:420,y0:560,column:1050,vy:700,g:2600,dur:3.2,from:0,at:0});
+  tl.fromTo("#hook-eyebrow",{yPercent:110},{yPercent:0,duration:.45,ease:"expo.out"},.03);
+  tl.fromTo("#hook-plaque",{clipPath:"inset(-20px 50% -20px 50% round 60px)"},{clipPath:"inset(-20px -4% -20px -4% round 60px)",duration:.6,ease:"expo.out"},.4);
+  tl.fromTo("#hook-logo",{scale:.92,opacity:0},{scale:1,opacity:1,duration:.8,ease:"expo.out"},.48);
+  BSC.rise(tl,"#hook-head",.68,{dur:.5});
+  BSC.rule(tl,"#hook-rule",1.5);
+  window.__timelines["hook"]=tl;
+})();
+</script>
+</template>

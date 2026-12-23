@@ -1,0 +1,70 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#fresh-head{top:262px;font-size:120px}
+.fresh-panel{left:202px;top:476px;width:676px;height:800px;border-radius:338px 338px 0 0}
+.fresh-panel .bsc-frame{border-radius:324px 324px 0 0}
+#fresh-wm{background:radial-gradient(900px 1000px at 50% 44%,#8d2f45 0%,#4d1a3a 38%,#1B0F24 82%)}
+#fresh-ube{background:radial-gradient(900px 1000px at 50% 44%,#6b3a97 0%,#3d1d5c 40%,#1B0F24 82%)}
+#fresh-wm .fresh-panel{background:linear-gradient(180deg,#ffb7a3 0%,#f3766f 48%,#c93a52 100%)}
+#fresh-ube .fresh-panel{background:linear-gradient(180deg,#e6cdf6 0%,#b887dd 48%,#6f3aa6 100%)}
+.fresh-disc{position:absolute;left:-90px;top:640px;width:856px;height:300px;border-radius:50%}
+.fresh-shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,8,30,.55),transparent)}
+.fresh-p{position:absolute;display:block}
+</style>
+<div id="root" data-composition-id="fresh" data-width="1080" data-height="1920">
+  <div class="bsc-fill" id="fresh-all" style="background:#1B0F24">
+    <div class="bsc-fill" id="fresh-wm">
+      <svg class="bsc-svg" id="fresh-rays1" style="opacity:.16"></svg><div class="bsc-fill" id="fresh-dust1"></div><svg class="bsc-svg" id="fresh-arch1"></svg>
+      <div class="bsc-card fresh-panel"><div class="fresh-disc" style="background:linear-gradient(180deg,#ffd9c7,#f29384 45%,#a92b46)"></div><div class="bsc-fill" id="fresh-fizz"></div><div class="bsc-frame"></div></div>
+      <div class="bsc-fill" id="fresh-g1">
+        <div class="fresh-shadow" style="left:190px;top:1140px;width:800px;height:110px"></div>
+        <img class="fresh-p" id="fresh-cup" src="assets/img/wm-cup-cut.png" alt="Watermelon Fizz Boba" style="left:226px;top:528px;width:823px">
+        <img class="fresh-p" id="fresh-bowl" src="assets/img/wm-bowl-cut.png" alt="Bowl of popping boba" style="left:44px;top:1034px;width:330px">
+      </div>
+    </div>
+    <div class="bsc-fill" id="fresh-ube">
+      <svg class="bsc-svg" id="fresh-rays2" style="opacity:.16"></svg><div class="bsc-fill" id="fresh-dust2"></div><svg class="bsc-svg" id="fresh-arch2"></svg>
+      <div class="bsc-card fresh-panel"><div class="fresh-disc" style="background:linear-gradient(180deg,#f3e4fb,#c49be4 45%,#5a2b8c)"></div><div class="bsc-frame"></div></div>
+      <div class="bsc-fill" id="fresh-g2">
+        <div class="fresh-shadow" style="left:170px;top:1150px;width:760px;height:110px"></div>
+        <img class="fresh-p" id="fresh-u1" src="assets/img/ube-L-cut.png" alt="Ube Milk Boba" style="left:176px;top:494px;width:363px">
+        <img class="fresh-p" id="fresh-u2" src="assets/img/ube-R-cut.png" alt="Ube Cream Boba" style="left:539px;top:510px;width:370px">
+      </div>
+    </div>
+    <div class="bsc-band" id="fresh-band2"></div>
+    <div class="bsc-head" id="fresh-head"><span class="bsc-ln">Just <em>dropped</em></span></div>
+    <div class="bsc-roll" style="top:1330px"><div class="bsc-lab" id="fresh-n1">Watermelon Fizz Boba</div><div class="bsc-lab" id="fresh-n2">Ube Milk Boba</div></div>
+    <div class="bsc-rule" id="fresh-rule" style="left:240px;top:1420px;width:600px"></div>
+  </div>
+  <div class="bsc-band" id="fresh-band"></div>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true}), box={x:202,y:476,w:676,h:800};
+  BSC.sweep(tl,"#fresh-band","#fresh-all",0);
+  BSC.rays(tl,"#fresh-rays1",540,860,380,1300,5.3); BSC.rays(tl,"#fresh-rays2",540,860,380,1300,5.3);
+  BSC.drift(tl,"#fresh-dust1",31,5.3,{pearls:10,pearlBg:"radial-gradient(circle at 34% 28%,#fff 0%,#ff9d93 12%,#f0413f 45%,#a5122b 100%)",pearlOpacity:.75});
+  BSC.drift(tl,"#fresh-dust2",47,5.3,{pearls:10,pearlOpacity:.8});
+  BSC.arches(tl,"#fresh-arch1",box,.3); BSC.arches(tl,"#fresh-arch2",box,2.55);
+  BSC.rise(tl,"#fresh-head",.3);
+  tl.fromTo("#fresh-cup",{y:1150},{y:0,duration:.95,ease:"expo.out"},.25);
+  tl.fromTo("#fresh-bowl",{x:-520},{x:0,duration:.8,ease:"expo.out"},.75);
+  tl.fromTo("#fresh-n1",{yPercent:110},{yPercent:0,duration:.6,ease:"expo.out"},1.0);
+  BSC.rule(tl,"#fresh-rule",1.25);
+  tl.fromTo("#fresh-g1",{scale:1},{scale:1.03,transformOrigin:"50% 62%",duration:2.8,ease:"none"},.2);
+  /* fizz: popping boba float up inside the arch */
+  const R=BSC.rng(5),fz=document.querySelector("#fresh-fizz");
+  for(let i=0;i<22;i++){const e=document.createElement("div"),s=12+R()*30;e.className="bsc-pearl";e.style.cssText+=`width:${s}px;height:${s}px;opacity:${.35+R()*.5};box-shadow:none;background:radial-gradient(circle at 32% 28%,#fff 0%,#ffc9bd 14%,#ee4a45 55%,#c2203a 100%)`;fz.appendChild(e);
+    const x=20+R()*620,y=R()*900;tl.fromTo(e,{x,y},{x:x+(R()-.5)*50,y:y-260-R()*200,duration:3,ease:"none"},0);}
+  /* 10.8 s: pink turns to ube purple under a gold light sweep */
+  BSC.sweep(tl,"#fresh-band2","#fresh-ube",2.4);
+  tl.to("#fresh-n1",{yPercent:-110,duration:.28,ease:"power2.in"},2.38);
+  tl.fromTo("#fresh-n2",{yPercent:110},{yPercent:0,duration:.6,ease:"expo.out"},3.08);
+  tl.fromTo("#fresh-u1",{y:1100},{y:0,duration:.95,ease:"expo.out"},2.5);
+  tl.fromTo("#fresh-u2",{y:1100},{y:0,duration:.95,ease:"expo.out"},2.68);
+  tl.fromTo("#fresh-g2",{scale:1},{scale:1.03,transformOrigin:"50% 62%",duration:2.9,ease:"none"},2.4);
+  window.__timelines["fresh"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,32 @@
+/* Brand fonts, loaded only from assets/fonts. Private family names so a miss is visible, never silently substituted. */
+@font-face{font-family:"BSC Display";font-weight:600;src:url("fonts/playfair-display-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"BSC Display";font-weight:800;src:url("fonts/playfair-display-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"BSC Text";font-weight:400;src:url("fonts/poppins-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"BSC Text";font-weight:600;src:url("fonts/poppins-latin-600-normal.woff2") format("woff2")}
+:root{--ink:#1B0F24;--glow:#3A1C4F;--cream:#F7F0E3;--gold:#C9A45C;--berry:#D6457F}
+.bsc-fill{position:absolute;inset:0}
+.bsc-scene{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.bsc-gold{position:absolute;inset:0;background:linear-gradient(180deg,#F0D9A0,#C9A45C 40%,#8F6E33)}
+.bsc-bg{position:absolute;inset:0;background:radial-gradient(900px 1000px at 50% 44%,#4b2566 0%,#3A1C4F 30%,#1B0F24 78%)}
+.bsc-blur{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover}
+.bsc-shade{position:absolute;inset:0;background:radial-gradient(800px 1000px at 50% 46%,rgba(74,37,102,.62),rgba(27,15,36,.78) 95%)}
+.bsc-head{position:absolute;left:60px;width:960px;text-align:center;font-family:"BSC Display";font-weight:800;color:var(--cream);line-height:1;white-space:nowrap}
+.bsc-head em{font-style:normal;color:var(--berry)}
+.bsc-ln{display:block;overflow:hidden;padding:.1em 0 .27em;margin-bottom:-.27em}
+.bsc-ch{display:inline-block;white-space:pre}
+.bsc-lab{font-family:"BSC Text";font-weight:600;font-size:34px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap;line-height:1.2}
+.bsc-roll{position:absolute;left:60px;width:960px;height:66px;overflow:hidden}
+.bsc-roll>div{position:absolute;inset:0;text-align:center;line-height:66px;font-size:44px;letter-spacing:.16em;text-indent:.16em}
+.bsc-rule{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#C9A45C 18%,#F0D9A0 50%,#C9A45C 82%,transparent)}
+.bsc-card{position:absolute;overflow:hidden;background:#120918;box-shadow:0 0 0 3px #C9A45C,0 50px 90px rgba(0,0,0,.55),0 12px 30px rgba(0,0,0,.4)}
+.bsc-frame{position:absolute;inset:14px;border:2px solid var(--gold);pointer-events:none}
+.bsc-vig{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(20,8,26,.5) 100%)}
+.bsc-ph{position:absolute}
+.bsc-ph img{position:absolute;display:block}
+.bsc-ph .full{left:0;top:0;width:100%;height:auto}
+.bsc-pearl{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d9b8e8 0%,#8a539f 9%,#4d2560 30%,#25102f 66%,#4a2a3f 90%,#a9824c 100%);box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.bsc-speck{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#F6E3B4 0%,#C9A45C 45%,transparent 72%)}
+.bsc-band{position:absolute;left:0;top:-60px;width:460px;height:2040px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.55) 30%,rgba(247,234,200,.92) 50%,rgba(201,164,92,.55) 70%,transparent);mix-blend-mode:screen}
+.bsc-plaque{position:absolute;width:690px;height:300px;border-radius:46px;background:linear-gradient(180deg,#FFFBF2,#F7F0E3 45%,#EFE4CF);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 2px #C9A45C,0 0 0 12px rgba(27,15,36,.9),0 0 0 14px rgba(201,164,92,.7)}
+.bsc-plaque img{position:absolute;left:51px;top:47px;width:588px;height:207px}
+svg.bsc-svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}

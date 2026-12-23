@@ -1,0 +1,52 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#shakes-head{top:256px;font-size:108px;line-height:.98}
+#shakes-card{left:215px;top:580px;width:650px;height:760px;border-radius:325px 325px 0 0}
+#shakes-card .bsc-frame{border-radius:311px 311px 0 0}
+#shakes-cam{left:-25px;top:-173px;width:700px;height:933px}
+#shakes-pop{left:190px;top:407px;width:700px;height:933px}
+#shakes-pop img{left:23%;top:11.9375%;width:56%}
+#shakes-glow{position:absolute;inset:0;background:radial-gradient(760px 900px at 50% 50%,rgba(140,78,34,.85),rgba(70,34,20,.45) 50%,transparent 80%)}
+#shakes-row{position:absolute;left:40px;width:1000px;top:1396px;height:52px;display:flex;justify-content:center;align-items:center}
+.shakes-w{overflow:hidden;height:52px}.shakes-w .bsc-lab{line-height:52px;margin-right:-.22em}
+.shakes-dot{width:10px;height:10px;border-radius:50%;background:#C9A45C;margin:0 34px}
+</style>
+<div id="root" data-composition-id="shakes" data-width="1080" data-height="1920">
+  <div class="bsc-gold" id="shakes-gold"></div>
+  <div class="bsc-scene" id="shakes-scene">
+    <img class="bsc-blur" src="assets/img/brownie-shake-blur.jpg" alt=""><div id="shakes-glow"></div><div class="bsc-shade"></div>
+    <svg class="bsc-svg" id="shakes-rays" style="opacity:.15"></svg><div class="bsc-fill" id="shakes-dust"></div>
+    <div class="bsc-fill" id="shakes-hero">
+      <svg class="bsc-svg" id="shakes-arches"></svg>
+      <div class="bsc-card" id="shakes-card"><div class="bsc-ph" id="shakes-cam"><img class="full" src="assets/img/brownie-shake.jpg" alt="Brownie shake with whipped cream"></div><div class="bsc-vig"></div><div class="bsc-frame"></div></div>
+      <div class="bsc-ph" id="shakes-pop"><img src="assets/img/brownie-shake-cut.png" alt=""></div>
+    </div>
+    <div class="bsc-head" id="shakes-head"><span class="bsc-ln">Thick. Chilled.</span><span class="bsc-ln"><em>Loaded.</em></span></div>
+    <div id="shakes-row"><div class="shakes-w"><div class="bsc-lab">Shakes</div></div><div class="shakes-dot"></div><div class="shakes-w"><div class="bsc-lab">Frappes</div></div><div class="shakes-dot"></div><div class="shakes-w"><div class="bsc-lab">Hot Coffee</div></div></div>
+  </div>
+</div>
+<script>
+(function(){
+  const tl=gsap.timeline({paused:true});
+  BSC.archWipe(tl,"#shakes-gold","#shakes-scene");
+  BSC.rays(tl,"#shakes-rays",540,930,370,1300,4.1);
+  BSC.drift(tl,"#shakes-dust",59,4.1,{pearls:8});
+  tl.fromTo("#shakes-hero",{y:850},{y:0,duration:.9,ease:"expo.out"},.1);
+  BSC.arches(tl,"#shakes-arches",{x:215,y:580,w:650,h:760},.45);
+  /* camera: chocolate drips, up to the cream, then back to the whole glass */
+  const at=(s,px,py)=>({scale:s,x:350-px*s,y:553-py*s});
+  tl.set("#shakes-cam",{transformOrigin:"0 0"},0);
+  tl.fromTo("#shakes-cam",at(1.85,360,570),{...at(1.75,360,270),duration:.8,ease:"power2.inOut"},.25);
+  tl.to("#shakes-cam",{scale:1,x:0,y:0,duration:.7,ease:"power2.inOut"},1.05);
+  tl.fromTo("#shakes-pop",{clipPath:"inset(30% 0% 60% 0%)",opacity:0},{clipPath:"inset(-4% 0% 60% 0%)",opacity:1,duration:.4,ease:"power3.out"},1.6);
+  tl.to(["#shakes-pop","#shakes-cam"],{scale:1.03,duration:1.9,ease:"sine.inOut"},2.1);
+  tl.set("#shakes-pop",{transformOrigin:"0 0"},0);
+  tl.to(["#shakes-pop","#shakes-cam"],{x:-10.5,y:-28,duration:1.9,ease:"sine.inOut"},2.1);
+  BSC.rise(tl,"#shakes-head",.4,{stagger:.03});
+  tl.fromTo(".shakes-w .bsc-lab",{yPercent:110},{yPercent:0,duration:.55,ease:"expo.out",stagger:.22},.95);
+  tl.fromTo(".shakes-dot",{scale:0},{scale:1,duration:.3,ease:"power2.out",stagger:.22},1.1);
+  window.__timelines["shakes"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,45 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden}
+#end-head{top:262px;font-size:120px}
+#end-plaque{left:195px;top:600px}
+.end-line{position:absolute;left:60px;width:960px;text-align:center;overflow:hidden}
+#end-handle{font-family:"BSC Text";font-weight:600;font-size:46px;color:#F7F0E3;letter-spacing:.01em;line-height:70px;white-space:nowrap}
+</style>
+<div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+  <div class="bsc-fill" id="end-scene" style="background:#1B0F24">
+    <div class="bsc-bg"></div><svg class="bsc-svg" id="end-rays" style="opacity:.16"></svg><div class="bsc-fill" id="end-dust"></div>
+    <svg class="bsc-svg"><path id="end-bowl" d="M170 1262A400 400 0 0 0 910 1262" fill="none" stroke="#C9A45C" stroke-width="5" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100 120;stroke-dashoffset:110"></path></svg>
+    <div class="bsc-fill" id="end-pearls"></div>
+    <div class="bsc-head" id="end-head"><span class="bsc-ln">See you at</span><span class="bsc-ln">Big <em>Scoop</em></span></div>
+    <div class="bsc-plaque" id="end-plaque"><img id="end-logo" src="assets/logo/logo-transparent.png" alt="Big Scoop Cafe, House of Boba And Coffee"></div>
+    <div class="bsc-rule" id="end-r1" style="left:190px;top:966px;width:700px"></div>
+    <div class="end-line" style="top:988px;height:48px"><div class="bsc-lab" id="end-l1" style="line-height:48px;text-indent:.22em">House of Boba and Coffee</div></div>
+    <div class="end-line" style="top:1046px;height:48px"><div class="bsc-lab" id="end-l2" style="line-height:48px;text-indent:.22em">Shivamogga</div></div>
+    <div class="bsc-rule" id="end-r2" style="left:190px;top:1114px;width:700px"></div>
+    <div class="end-line" style="top:1136px;height:72px"><div id="end-handle">@bigscoopcafe.shivamogga</div></div>
+  </div>
+  <div class="bsc-band" id="end-band"></div>
+</div>
+<script>
+(function(){
+  /* every move finishes by 2.3 s (28.5 s in the reel); the last 1.5 s is a dead still hold */
+  const tl=gsap.timeline({paused:true});
+  BSC.sweep(tl,"#end-band","#end-scene",0);
+  BSC.rays(tl,"#end-rays",540,750,400,1300,2.25,"power1.out");
+  BSC.drift(tl,"#end-dust",97,2.25,{pearls:6,ease:"power1.out"});
+  BSC.rise(tl,"#end-head",.14);
+  tl.fromTo("#end-plaque",{clipPath:"inset(-20px 50% -20px 50% round 60px)"},{clipPath:"inset(-20px -4% -20px -4% round 60px)",duration:.6,ease:"expo.out"},.4);
+  tl.fromTo("#end-logo",{scale:.92,opacity:0},{scale:1,opacity:1,duration:.7,ease:"expo.out"},.5);
+  BSC.rule(tl,"#end-r1",.95,.6);
+  tl.fromTo("#end-l1",{yPercent:110},{yPercent:0,duration:.5,ease:"expo.out"},1.05);
+  tl.fromTo("#end-l2",{yPercent:110},{yPercent:0,duration:.5,ease:"expo.out"},1.2);
+  BSC.rule(tl,"#end-r2",1.35,.6);
+  tl.fromTo("#end-handle",{yPercent:110},{yPercent:0,duration:.55,ease:"expo.out"},1.45);
+  tl.to("#end-bowl",{strokeDashoffset:0,autoRound:false,duration:.6,ease:"power2.inOut"},.35);
+  BSC.pearls(tl,"#end-pearls",{n:22,seed:19,cx:540,cy:1110,R:397,r:[24,33],spread:360,y0:-60,column:700,vy:900,g:3600,dur:2.25,from:0,at:0});
+  tl.to({},{duration:1.5},2.3);
+  window.__timelines["end"]=tl;
+})();
+</script>
+</template>
