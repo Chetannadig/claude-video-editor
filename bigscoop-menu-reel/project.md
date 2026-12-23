@@ -28,3 +28,14 @@ AI-generated for this reel in the style of the supplied photos and menu, with an
 | `edit/composition/assets/js/kit.js` | Rings, bursts, headlines |
 | `edit/composition/assets/img/` | Prepared pictures |
 | `edit/composition/assets/audio/mix.flac` | Final mix |
+| `edit/final.mp4` | Finished reel |
+
+## Checked on the finished file
+- 1,350 frames, 45.0 s, no black or frozen frames, background is pure white.
+- Loudness -14.3 LUFS, peak -1.6 dBTP. Sound lines up with the picture.
+- A speech recogniser understood the voiceover in every scene.
+
+## Please confirm
+- The menu file is chain-wide: remove anything the Shivamogga outlet does not serve.
+- The Instagram handle and the address on the last frame.
+- All five pizza names appear over one pizza picture.
