@@ -83,13 +83,13 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
  new Burst(S,["g-chilli","p-red","p-orange","g-chilli","p-gold"],{x:540,y:980,n:22,seed:5,v:[900,1500],g:1500,size:[60,150],life:1.3,z:6,blur:5}).go(tl,T.s3+.3);
  const disc=el(S,"a disc",{width:"800px",height:"800px",zIndex:0,background:"#FFE0D6"}); gsap.set(disc,{x:140,y:600,scale:0}); tl.to(disc,{scale:1,duration:.6,ease:"back.out(1.3)"},19.3);
  const W=el(S,"a",{width:"0px",height:"0px",zIndex:3}); gsap.set(W,{x:540,y:2300,rotation:72});
- const D=[["f1",1040,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6",147,1290],["f2",470,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9"],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
+ const D=[["f1",1040,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6",147,1290],["f2t",690,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9",0,1300,700],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
  const shd=el(S,"a sh",{width:"760px",height:"110px",zIndex:1}); gsap.set(shd,{x:160,y:1330,opacity:0}); tl.to(shd,{opacity:1,duration:.3},19.7);
  const r3=D.map(d=>new Ring(S,d[5],{x:540,y:1200,s:1000,tilt:72,o:0,z:[2,5]}));
  D.forEach((d,i)=>{const h=el(W,"a",{width:"0px",height:"0px"}); gsap.set(h,{rotation:i*62}); const e=img(h,d[0],{w:d[1],x:d[7]||0,y:-1290});
   const a=d[4]; tl.to(W,{rotation:-i*62,duration:.62,ease:"back.out(1.15)"},a-.3); if(i)tl.to(disc,{backgroundColor:d[6],duration:.3},a-.2);
   tl.fromTo(e,{scale:.72},{scale:1,duration:.6,ease:"back.out(1.6)"},a-.22).to(e,{scale:1.05,rotation:i===1?3:-2,duration:(D[i+1]?D[i+1][4]:25.5)-a-.62,ease:"none"},a+.4);
-  const r=r3[i],z=D[i+1]?D[i+1][4]-.3:25.35; tl.set(r,{o:1},a-.16).fromTo(r,{s:240,roll:20,y:1480},{s:1000,roll:-7,y:d[8]||1200,duration:.5,ease:"back.out(1.4)",immediateRender:false},a-.16).to(r,{roll:7,tilt:66,duration:z-a-.4,ease:"sine.inOut"},a+.36).to(r,{s:160,y:900,duration:.22,ease:"power2.in"},z-.2).set(r,{o:0},z+.02);
+  const r=r3[i],z=D[i+1]?D[i+1][4]-.3:25.35; tl.set(r,{o:1},a-.16).fromTo(r,{s:240,roll:20,y:1480},{s:d[9]||1000,roll:-7,y:d[8]||1200,duration:.5,ease:"back.out(1.4)",immediateRender:false},a-.16).to(r,{roll:7,tilt:66,duration:z-a-.4,ease:"sine.inOut"},a+.36).to(r,{s:160,y:900,duration:.22,ease:"power2.in"},z-.2).set(r,{o:0},z+.02);
   new Burst(S,i===1?["p-gold","p-orange","g-paneer"]:i?["p-red","g-chilli","g-capsicum"]:["g-chilli","p-red","p-orange"],{x:540,y:1160,n:16,seed:40+i,v:[800,1500],g:2200,size:[40,110],life:1.1,spread:170,z:i===1?2:6}).go(tl,a);
   const n=text(S,d[2],{y:398,size:94}),s=el(S,"sub",{top:"510px",zIndex:5}); s.textContent=d[3]; rise(tl,n,a-.08,{s:.014,d:.42}); tl.fromTo(s,{opacity:0,y:22},{opacity:1,y:0,duration:.3,ease:"power3.out"},a+.14); const x=D[i+1]?D[i+1][4]-.26:25.38; drop(tl,n,x-.06,{s:.004,d:.2}); tl.to(s,{opacity:0,y:-18,duration:.18},x-.04)});
  tl.to(W,{rotation:-124-60,duration:.5,ease:"power3.in"},25.32).to([disc,shd],{scale:0,duration:.35,ease:"power3.in"},25.38);
@@ -154,7 +154,7 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 7. the whole menu circles the logo ---------- */
 {const S=$("#s7"); show(S,T.s7-.1);
- const keys=["d1","f1","d4","f5a","d7","f4","d6","f2","d9","f6a","d5","f9","d8","f3"],sz=[116,320,108,170,104,236,108,96,122,176,138,150,230,250];
+ const keys=["d1","f1","d4","f5a","d7","f4","d6","f2t","d9","f6a","d5","f9","d8","f3"],sz=[116,320,108,170,104,236,108,176,122,176,138,150,230,250];
  const O=keys.map((k,i)=>{const e=img(S,k,{w:sz[i],x:0,y:0});return{e,h:e.H,w:sz[i]}});
  const orb={_a:0,_r:0,_t:0,draw(){O.forEach((q,i)=>{const th=this._a+i/O.length*Math.PI*2,x=540+Math.cos(th)*445*this._r,y=905+Math.sin(th)*600*this._r,dep=(Math.sin(th)+1)/2,s=mix(.66,1.12,Math.abs(Math.sin(th)))*cl(this._r*1.6),bob=Math.sin(this._t*2+i)*8;q.e.style.transform=`translate(${x-q.w/2}px,${y-q.h/2+bob}px) rotate(${Math.cos(th)*10}deg) scale(${s})`;q.e.style.zIndex=Math.round(10+dep*10)})}};
  [["ang","_a"],["rad","_r"],["time","_t"]].forEach(([k,q])=>Object.defineProperty(orb,k,{get(){return this[q]},set(v){this[q]=v;this.draw()}})); orb.draw();
