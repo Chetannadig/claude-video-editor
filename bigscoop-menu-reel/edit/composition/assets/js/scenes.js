@@ -45,7 +45,7 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
 {const S=$("#s2"); show(S,4.55,T.s3+.4);
  const F=[["d1","Milk Boba","Taro  ·  Rose  ·  Thai  ·  Matcha","#EBDDF8","p-dark","magenta"],["d2","Popping Boba Fizz","Passion Fruit  ·  Berry Burst  ·  Blue Blush","#FFEBC2","p-orange","gold"],["d3","Boba Cream Shakes","Oreo  ·  Taro  ·  Biscoff Bliss  ·  Nutella","#ECEAF3","p-dark","cyan"],["d4","Boba Slush","Cool Blue  ·  Green Apple  ·  Strawberry Slurp","#CDEEFF","p-blue","magenta"],["d5","Coffee Boba","Iced Coffee  ·  Iced Mocha  ·  Belgian Chocolate","#F2E0CD","p-dark","gold"],["d6","Fruity Boba","Loving Litchi  ·  Cool Cranberry","#FFD5DB","p-red","cyan"],["d7","Cold Coffee & Shakes","Frappes  ·  Brownie Burst  ·  French Vanilla","#EBDFD8","g-cookie","magenta"],["d8","Hot & Iced Coffee","Cappuccino  ·  Cafe Latte  ·  Filter Coffee","#F8E8D3","g-bean","gold"],["d9","Refreshers & Tea","Virgin Mojito  ·  Iced Tea  ·  Chai","#DEF4CF","g-lime","cyan"]];
  const at=[6.62,7.85,8.95,10.12,11.46,12.4,13.46,14.38,15.18], N=9, V0=6.6;
- const h0=text(S,"Let's start|with a sip!",{y:392,size:92}); rise(tl,h0,4.95); drop(tl,h0,6.32);
+ const h0=text(S,"Let's start|with a sip!",{y:388,size:82}); rise(tl,h0,4.95); drop(tl,h0,6.32);
  /* pastel stage behind the front cup */
  const disc=el(S,"a disc",{width:"640px",height:"640px",zIndex:1,background:"#fff"}); gsap.set(disc,{x:220,y:790,scale:0});
  tl.to(disc,{scale:1,backgroundColor:F[0][3],duration:.6,ease:"back.out(1.4)"},4.95);
