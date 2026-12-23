@@ -54,7 +54,7 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
  const X=[0,352,446,345,128,0],Y=[1446,1330,1070,858,770,762],H=[655,392,292,226,196,190];
  const cat=(a,u)=>{const i=Math.min(4,Math.floor(u)),t=u-i,g=n=>n<0?(a===X?-a[-n]:a[-n]):n>5?a[5]:a[n],p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t)};
  const GX=[215,540,865],GY=[745,1078,1411];
- const cups=F.map((f,i)=>{const w=el(S,"a",{zIndex:5}),s=el(w,"a sh",{width:"420px",height:"76px"}),e=img(w,f[0],{h:f[0]==="d8"?400:Math.min(655,(d=>395*d[1]/d[0])(DIM[f[0]]||DIM.d1)),x:0,y:0,b:1});gsap.set(s,{x:-190,y:-46});
+ const cups=F.map((f,i)=>{const w=el(S,"a",{zIndex:5}),s=el(w,"a sh",{width:"420px",height:"76px"}),e=img(w,f[0],{h:f[0]==="d8"?385:Math.min(655,(d=>395*d[1]/d[0])(DIM[f[0]]||DIM.d1)),x:0,y:0,b:1});gsap.set(s,{x:-190,y:-46});
   const gd=el(S,"a disc",{width:"250px",height:"250px",zIndex:2,background:f[3]});gsap.set(gd,{x:GX[i%3]-125,y:GY[i/3|0]-195,scale:0});tl.to(gd,{scale:1,duration:.5,ease:"back.out(1.8)"},16.42+i*.035);
   const lb=el(S,"lab",{left:GX[i%3]-170+"px",width:"340px",top:GY[i/3|0]+72+"px",fontSize:f[1].length>18?"27px":"29px"});lb.textContent=f[1];tl.fromTo(lb,{opacity:0,y:24},{opacity:1,y:0,duration:.35,ease:"power3.out"},16.62+i*.035);return{w,e}});
  const car={_p:-3.2,_g:0,_i:0,_t:0,draw(){cups.forEach((c,i)=>{let u=((i-this._p)%N+N)%N;if(u>N/2)u-=N;const a=Math.abs(u),x=540+Math.sign(u)*cat(X,a),y=cat(Y,a),h=cat(H,a),s=h/655,ap=cl(this._i*1.9-i*.1),ea=1-Math.pow(1-ap,3);
