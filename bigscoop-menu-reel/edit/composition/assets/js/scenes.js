@@ -29,14 +29,14 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
  tl.to(sh,{scale:1,opacity:1,duration:.42,ease:"power2.in"},0).to(sh,{scale:.55,opacity:.5,duration:.27,ease:"power2.out"},.48).to(sh,{scale:1,opacity:1,duration:.25,ease:"power2.in"},.75).to(sh,{scale:0,opacity:0,duration:.2},1.05);
  /* three rings burst out of it, tumble, and close in on the three O's of the logo */
  const tx=[463,540,612], ts=[96,134,96];
- ["magenta","gold","cyan"].forEach((c,i)=>{const r=new Ring(S,c,{x:540,y:860,s:1,tilt:70,roll:i*60-60,o:0});
-  tl.set(r,{o:1},1.05).to(r,{s:[820,1180,980][i],tilt:[24,8,40][i],roll:[40,-30,150][i],duration:.42,ease:"power3.out"},1.05)
+ ["magenta","gold","cyan"].forEach((c,i)=>{const r=new Ring(S,c,{x:540,y:905,s:1,tilt:70,roll:i*60-60,o:0});
+  tl.set(r,{o:1},1.05).to(r,{s:[690,960,820][i],tilt:[24,8,40][i],roll:[40,-30,150][i],duration:.42,ease:"power3.out"},1.05)
     .to(r,{x:tx[i],y:792,s:ts[i],tilt:0,roll:[-90,0,90][i],duration:.36,ease:"power3.in"},1.44).set(r,{o:0},1.8)});
- new Burst(S,["g-lime","g-chilli","g-basil","g-tomato","g-cookie","g-mint","g-straw","g-bean","g-capsicum","g-olive","g-paneer","p-orange","p-red","p-blue"],{x:540,y:880,n:26,seed:8,v:[900,1700],g:900,size:[70,190],life:1.35,spin:420,blur:6,z:7}).go(tl,1.05);
+ new Burst(S,["g-lime","g-chilli","g-basil","g-tomato","g-cookie","g-mint","g-straw","g-bean","g-capsicum","g-paneer","p-orange","p-red","p-blue"],{x:540,y:900,n:26,seed:8,v:[900,1700],g:900,size:[70,190],life:1.35,spin:420,blur:6,z:7}).go(tl,1.05);
  const a=text(S,"One café.",{y:1040,size:118}), b=text(S,"Many cravings.",{y:1172,size:118});
  rise(tl,a,2.32); rise(tl,b,3.28);
  /* the menu leans in from the edges */
- [["f1",470,170,1650,-500,300,-10],["f4",430,925,1640,500,300,16],["d1",250,545,1660,0,620,0],["f5a",300,110,560,-420,-60,-14],["f9",280,985,530,420,-60,12]].forEach(([k,w,x,y,dx,dy,r],i)=>{const e=img(S,k,{w,x,y,z:4}),q=gsap.getProperty(e,"x"),v=gsap.getProperty(e,"y");
+ [["f1",470,170,1650,-500,300,-10],["f4",430,925,1640,500,300,16],["d1",250,545,1660,0,620,0],["f5a",250,158,560,-420,-60,-14],["f9",260,935,545,420,-60,12]].forEach(([k,w,x,y,dx,dy,r],i)=>{const e=img(S,k,{w,x,y,z:4}),q=gsap.getProperty(e,"x"),v=gsap.getProperty(e,"y");
   tl.fromTo(e,{x:q+dx,y:v+dy,rotation:r*4,scale:.5},{x:q,y:v,rotation:r,scale:1,duration:.7,ease:"back.out(1.4)"},3.02+i*.08).to(e,{rotation:r*.3,duration:1,ease:"none"},3.8).to(e,{x:q+dx*1.6,y:v+dy*1.6,scale:.7,duration:.4,ease:"power3.in"},4.4+i*.02)});
  drop(tl,a,4.42); drop(tl,b,4.46);
 }
@@ -80,10 +80,10 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
 {const S=$("#s3"); show(S,T.s3-.3,T.s4+.35);
  const big=text(S,"GO|KOREAN",{y:760,size:212}); big.style.lineHeight="1.02"; rise(tl,big,T.s3+.12,{s:.035,d:.6}); tl.fromTo(big,{scale:1},{scale:1.05,duration:1.1,ease:"none"},T.s3+.5);
  drop(tl,big,19.18,{s:.008,d:.2});
- new Burst(S,["g-chilli","p-red","p-orange","g-chilli","p-gold"],{x:540,y:980,n:22,seed:5,v:[900,1500],g:1500,size:[60,150],life:1.3,z:6,blur:5}).go(tl,T.s3+.3);
+ new Burst(S,["g-chilli","p-red","p-orange","g-chilli","p-gold"],{x:540,y:980,n:22,seed:5,v:[900,1500],g:1500,size:[60,150],life:1.3,z:4,blur:5}).go(tl,T.s3+.3);
  const disc=el(S,"a disc",{width:"800px",height:"800px",zIndex:0,background:"#FFE0D6"}); gsap.set(disc,{x:140,y:600,scale:0}); tl.to(disc,{scale:1,duration:.6,ease:"back.out(1.3)"},19.3);
  const W=el(S,"a",{width:"0px",height:"0px",zIndex:3}); gsap.set(W,{x:540,y:2300,rotation:72});
- const D=[["f1",1040,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6",147,1290],["f2t",690,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9",0,1300,700],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
+ const D=[["f1",1040,"Fiery Ramen","Kimchi  ·  Gochujang  ·  Dan Dan",19.62,"magenta","#FFE0D6",147,1330],["f2t",690,"Ramen Corn Dogs","Cheese Ramen  ·  Cheese Pull  ·  Peri Peri",20.8,"gold","#FFEFC9",0,1300,700],["f3",900,"Gochujang Momos","Paneer  ·  K-Spice Fire  ·  Chilli Cheese",22.72,"cyan","#FFD9DC"]];
  const shd=el(S,"a sh",{width:"760px",height:"110px",zIndex:1}); gsap.set(shd,{x:160,y:1330,opacity:0}); tl.to(shd,{opacity:1,duration:.3},19.7);
  const r3=D.map(d=>new Ring(S,d[5],{x:540,y:1200,s:1000,tilt:72,o:0,z:[2,5]}));
  D.forEach((d,i)=>{const h=el(W,"a",{width:"0px",height:"0px"}); gsap.set(h,{rotation:i*62}); const e=img(h,d[0],{w:d[1],x:d[7]||0,y:-1290});
