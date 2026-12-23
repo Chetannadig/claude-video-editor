@@ -16,8 +16,8 @@ tl.to(L,{y:"-=14",duration:.08,ease:"power2.out"},.42).to(L,{y:"+=14",duration:.
 tl.to(L,{...lp(540,830,1.02),duration:.42,ease:"power3.in"},1.38).fromTo(L,{scale:.86},{scale:1.02,duration:.8,ease:"elastic.out(1,.5)",immediateRender:false},1.8);
 tl.to(L,{scale:1.06,duration:1.9,ease:"none"},2.55);
 tl.to(L,{...lp(540,318,.37),duration:.6,ease:"expo.inOut"},4.42);
-tl.to(L,{...lp(540,905,.86),duration:.75,ease:"expo.inOut"},T.s7-.25);
-tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
+tl.to(L,{...lp(540,905,.70),duration:.75,ease:"expo.inOut"},T.s7-.25);
+tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 1. one pearl becomes the logo ---------- */
 {const S=$("#s1"); S.style.visibility="visible"; tl.set(S,{visibility:"hidden"},5.05);
@@ -121,18 +121,18 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
  const stack=(key,scale,xs)=>{const M=LAYERS[key],g=el(S,"a",{width:"0px",height:"0px",zIndex:4}),n=M.length; const e=M.map((m,i)=>{const q=img(g,m.k,{w:m.w*scale,x:m.dx*scale,y:0,z:20-i});q.shut=m.shut*scale-q.H/2;q.open=m.open*scale-q.H/2;return q});return{g,e,n}};
  const B=stack("burger",LSC.burger), W=stack("sandwich",LSC.sandwich);
  const s1=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}),s2=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}); gsap.set([s1,s2],{x:220,y:1398,scale:0});
- const flag=x=>{const f=img(S,"flag",{h:235,x:540,y:x,b:1,z:3});gsap.set(f,{rotation:0});return f};
+ const flag=(x,z)=>{const f=img(S,"flag",{h:235,x:540,y:x,b:1,z});gsap.set(f,{rotation:0});return f};
  /* burger: layers rain down and squash together */
  gsap.set(B.g,{x:540,y:1080}); tl.to(s1,{scale:1,duration:.4},30.05);
  [...B.e].reverse().forEach((e,i)=>{const a=30.02+i*.13; tl.fromTo(e,{y:-1500,rotation:i%2?16:-16},{y:e.shut,rotation:0,duration:.34,ease:"power2.in"},a).to(e,{scaleY:.86,scaleX:1.05,duration:.06},a+.34).to(e,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1.2,.5)"},a+.4)});
- const f1=flag(LAYERS.flagB), f2=flag(LAYERS.flagS); const fy=e=>gsap.getProperty(e,"y");
+ const f1=flag(LAYERS.flagB,3), f2=flag(LAYERS.flagS,7); const fy=e=>gsap.getProperty(e,"y");
  const q1=fy(f1),q2=fy(f2); tl.fromTo(f1,{y:q1-900,opacity:0},{y:q1,opacity:1,duration:.3,ease:"power3.in"},31.0).to(f1,{rotation:5,duration:.08},31.3).to(f1,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},31.38);
  /* it opens for a beat, then swaps for the sandwich */
  const rb=new Ring(S,"magenta",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,6]}); tl.set(rb,{o:1},31.0).to(rb,{s:860,duration:.45,ease:"back.out(1.6)"},31.0).to(rb,{roll:-8,duration:.7},31.45).to(rb,{y:800,s:20,duration:.25,ease:"power2.in"},31.86).set(rb,{o:0},32.12);
  tl.to([B.g,f1],{x:"-=1100",rotation:-25,duration:.42,ease:"power3.in"},31.72).to(s1,{scale:0,duration:.3},31.72);
  gsap.set(W.g,{x:540,y:1080}); tl.to(s2,{scale:.8,opacity:.7,duration:.4},32.05);
- W.e.forEach((e,i)=>{tl.fromTo(e,{x:"+="+(i%2?1100:-1100),y:e.open,rotation:i%2?50:-50},{x:"+=0",y:e.open,rotation:i%2?3:-3,duration:.55,ease:"back.out(1.25)"},31.88+i*.05);tl.to(e,{y:e.open+(i%2?14:-14),duration:.6,ease:"sine.inOut"},32.7)});
- [...W.e].reverse().forEach((e,i)=>{const a=33.12+i*.1;tl.to(e,{y:e.shut,rotation:0,duration:.24,ease:"power3.in"},a).to(e,{scaleY:.88,duration:.05},a+.24).to(e,{scaleY:1,duration:.25,ease:"elastic.out(1.1,.5)"},a+.29)}); tl.to(s2,{scale:1,opacity:1,duration:.5},33.2);
+ W.e.forEach((e,i)=>{const bx=gsap.getProperty(e,"x");tl.fromTo(e,{x:bx+(i%2?1100:-1100),y:e.open,rotation:i%2?50:-50},{x:bx,y:e.open,rotation:i%2?3:-3,duration:.55,ease:"back.out(1.25)"},31.88+i*.05);tl.to(e,{y:e.open+(i%2?14:-14),duration:.6,ease:"sine.inOut"},32.7)});
+ [...W.e].reverse().forEach((e,i)=>{const a=33.12+i*.1;tl.to(e,{y:e.shut,rotation:0,duration:.24,ease:"power3.in"},a).to(e,{scaleY:.88,duration:.05},a+.24).to(e,{scaleY:1,duration:.25,ease:"elastic.out(1.1,.5)"},a+.29)}); tl.to(s2,{scale:1,opacity:1,duration:.5},33.2).to(W.g,{scale:1.4,duration:.55,ease:"back.out(1.5)"},33.66);
  const ez=33.12+W.n*.1+.2; tl.fromTo(f2,{y:q2-900,opacity:0},{y:q2,opacity:1,duration:.26,ease:"power3.in"},ez).to(f2,{rotation:-5,duration:.08},ez+.26).to(f2,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},ez+.34);
  const rs=new Ring(S,"cyan",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,30]}); tl.set(rs,{o:1},ez).to(rs,{s:880,duration:.4,ease:"back.out(1.6)"},ez).to(rs,{roll:8,duration:.5},ez+.4).to(rs,{s:1,duration:.25,ease:"power2.in"},T.s6-.3).set(rs,{o:0},T.s6-.04);
  new Burst(S,["g-basil","g-tomato","g-capsicum","g-paneer"],{x:540,y:1080,n:16,seed:71,v:[800,1300],g:2000,size:[50,110],life:1,spread:200,z:2}).go(tl,30.95);
@@ -154,18 +154,18 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 7. the whole menu circles the logo ---------- */
 {const S=$("#s7"); show(S,T.s7-.1);
- const keys=["d1","f1","d4","f4","d3","f2","d6","f8","d9","f9","d5","f7"],sz=[118,260,118,250,128,130,118,270,122,170,118,210];
+ const keys=["d1","f1","d4","f5a","d7","f4","d6","f2","d9","f6a","d5","f9","d8","f3"],sz=[116,320,108,170,104,236,108,96,122,176,138,150,230,250];
  const O=keys.map((k,i)=>{const e=img(S,k,{w:sz[i],x:0,y:0});return{e,h:e.H,w:sz[i]}});
- const orb={_a:0,_r:0,_t:0,draw(){O.forEach((q,i)=>{const th=this._a+i/O.length*Math.PI*2,x=540+Math.cos(th)*570*this._r,y=905+Math.sin(th)*570*this._r,dep=(Math.sin(th)+1)/2,s=mix(.82,1.12,dep)*cl(this._r*1.6),bob=Math.sin(this._t*2+i)*8;q.e.style.transform=`translate(${x-q.w/2}px,${y-q.h/2+bob}px) rotate(${Math.cos(th)*10}deg) scale(${s})`;q.e.style.zIndex=Math.round(10+dep*10)})}};
+ const orb={_a:0,_r:0,_t:0,draw(){O.forEach((q,i)=>{const th=this._a+i/O.length*Math.PI*2,x=540+Math.cos(th)*445*this._r,y=905+Math.sin(th)*600*this._r,dep=(Math.sin(th)+1)/2,s=mix(.66,1.12,Math.abs(Math.sin(th)))*cl(this._r*1.6),bob=Math.sin(this._t*2+i)*8;q.e.style.transform=`translate(${x-q.w/2}px,${y-q.h/2+bob}px) rotate(${Math.cos(th)*10}deg) scale(${s})`;q.e.style.zIndex=Math.round(10+dep*10)})}};
  [["ang","_a"],["rad","_r"],["time","_t"]].forEach(([k,q])=>Object.defineProperty(orb,k,{get(){return this[q]},set(v){this[q]=v;this.draw()}})); orb.draw();
  tl.fromTo(orb,{rad:0},{rad:1,duration:1.0,ease:"back.out(1.25)"},T.s7+.1).fromTo(orb,{time:0},{time:5.6,duration:5.6,ease:"none"},T.s7);
  tl.fromTo(orb,{ang:-2.6},{ang:.15,duration:1.6,ease:"power3.out"},T.s7+.1).to(orb,{ang:.95,duration:END-T.s7-1.7,ease:"none"},T.s7+1.7);
- ["magenta","gold","cyan"].forEach((c,i)=>{const r=new Ring(S,c,{x:540,y:905,s:60,tilt:0,o:0,z:[1,1]});tl.set(r,{o:1},T.s7+.1).to(r,{s:[760,860,960][i],tilt:[30,18,8][i],roll:[200,-160,120][i],duration:1.1,ease:"back.out(1.2)"},T.s7+.1+i*.06).to(r,{roll:[330,-300,240][i],tilt:[12,30,22][i],duration:END-T.s7-1.2,ease:"sine.inOut"},T.s7+1.25)});
+ [[800,14,0],[846,8,70],[884,5,150]].forEach(([d,w,o],i)=>{const e=el(S,"a arc",{width:d+"px",height:d+"px",zIndex:3});e.style.setProperty("--w",w+"px");gsap.set(e,{x:540-d/2,y:905-d/2,rotation:o,scale:0});tl.to(e,{scale:1,rotation:o+(i%2?-260:260),duration:1.1,ease:"back.out(1.3)"},T.s7+.1+i*.06).to(e,{rotation:o+(i%2?-620:620),duration:END-T.s7-1.3,ease:"none"},T.s7+1.25+i*.06)});
  const glow=el(S,"a disc",{width:"900px",height:"900px",zIndex:2,background:"radial-gradient(closest-side,#fff 62%,rgba(255,255,255,0))"}); gsap.set(glow,{x:90,y:455,scale:0}); tl.to(glow,{scale:1,duration:.6},T.s7+.15);
  new Burst(S,["p-magenta","p-gold","p-cyan","p-dark","g-mint","g-chilli","g-straw","g-cookie"],{x:540,y:905,n:34,seed:91,v:[900,1700],g:1000,size:[40,120],life:1.4,z:25,blur:4}).go(tl,T.s7+.15);
- const h=text(S,"Come hungry!",{y:668,size:92,z:26}); rise(tl,h,40.42);
- const p=el(S,"pill",{top:"1062px",zIndex:26,fontSize:"41px",lineHeight:"56px",padding:"10px 36px"}); p.textContent="@bigscoopcafe.shivamogga"; gsap.set(p,{xPercent:-50}); tl.fromTo(p,{scale:0},{scale:1,duration:.5,ease:"back.out(1.7)"},39.5);
- const a=el(S,"sub",{top:"1150px",zIndex:26,fontWeight:600,fontSize:"34px"}); a.textContent="Kuvempu Nagar, Shivamogga"; tl.fromTo(a,{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},39.75);
+ const h=text(S,"Come hungry!",{y:662,size:86,z:26}); rise(tl,h,40.42);
+ const p=el(S,"pill",{top:"1056px",zIndex:26,fontSize:"38px",lineHeight:"56px",padding:"10px 36px"}); p.textContent="@bigscoopcafe.shivamogga"; gsap.set(p,{xPercent:-50}); tl.fromTo(p,{scale:0},{scale:1,duration:.5,ease:"back.out(1.7)"},39.5);
+ const a=el(S,"sub",{top:"1138px",zIndex:26,fontWeight:600,fontSize:"34px"}); a.textContent="Kuvempu Nagar, Shivamogga"; tl.fromTo(a,{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power3.out"},39.75);
 }
 tl.shiftChildren(HOLD,true,T.s3-.45);
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
