@@ -142,11 +142,11 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 6. sides and sweets, three quick hits ---------- */
 {const S=$("#s6"); show(S,T.s6-.15,T.s7+.4);
- [["f7",500,300,690,"Loaded Fries",35.02,"#FFE0D6","magenta",640,640],["f8",600,745,1040,"Waffles",36.2,"#F2E0CD","gold",120,1000],["f9",430,315,1330,"Scoops & Sundaes",36.98,"#FFD5DB","cyan",580,1310]].forEach(([k,w,x,y,t,a,c,rc,lx,ly],i)=>{
+ [["f7",500,300,690,"Honey|Chilli|Fries",35.02,"#FFE0D6","magenta",640,640],["f8",600,745,1040,"Waffles",36.2,"#F2E0CD","gold",120,1000],["f9",430,315,1330,"Sundaes",36.98,"#FFD5DB","cyan",580,1310]].forEach(([k,w,x,y,t,a,c,rc,lx,ly],i)=>{
   const d=el(S,"a disc",{width:"500px",height:"500px",zIndex:1,background:c}); gsap.set(d,{x:x-250,y:y-250}); tl.fromTo(d,{scale:0},{scale:1,duration:.45,ease:"back.out(1.7)"},a-.2);
   const r=new Ring(S,rc,{x,y:y+110,s:60,tilt:70,o:0,z:[2,5]}); tl.set(r,{o:1},a-.1).to(r,{s:600,roll:i%2?8:-8,duration:.45,ease:"back.out(1.7)"},a-.1).to(r,{roll:i%2?-6:6,duration:T.s7-a-.6,ease:"sine.inOut"},a+.35);
   const e=img(S,k,{w,x,y:y-20,z:4}); tl.fromTo(e,{scale:0,rotation:i%2?50:-50},{scale:1,rotation:0,duration:.5,ease:"back.out(1.9)"},a-.16).to(e,{scale:1.06,rotation:i%2?-3:3,duration:T.s7-a-.5,ease:"none"},a+.34);
-  const n=text(S,t.replace(" ","|"),{y:ly,size:i===2?82:96,z:6}); n.style.left=lx-(i===1?0:20)+"px";n.style.width="auto";n.style.textAlign="left"; rise(tl,n,a+.02,{s:.02,d:.42});
+  const n=text(S,t,{y:ly,size:i===2?82:96,z:6}); n.style.left=lx-(i===1?0:20)+"px";n.style.width="auto";n.style.textAlign="left"; rise(tl,n,a+.02,{s:.02,d:.42});
   new Burst(S,[["g-chilli","p-red"],["g-cookie","p-gold"],["g-straw","g-cookie"]][i],{x,y,n:12,seed:80+i,v:[600,1100],g:1900,size:[40,90],life:.95,z:3}).go(tl,a);
   tl.to([d,e],{scale:0,duration:.3,ease:"power3.in"},T.s7-.32+i*.03).to(r,{s:1,duration:.28,ease:"power3.in"},T.s7-.32+i*.03).set(r,{o:0},T.s7+.02+i*.03); drop(tl,n,T.s7-.36);
  });
