@@ -45,8 +45,8 @@
   BSC.arches(tl,"#boba-arches",{x:202,y:476,w:676,h:800},.55);
   BSC.rise(tl,"#boba-head",.45);
   tl.fromTo(".boba-cam",{scale:1,x:0},{scale:1.08,x:8,transformOrigin:"47% 97%",duration:3.0,ease:"none"},.2);
-  /* series names tick in on the beat */
-  q(".boba-row").forEach((r,i)=>{const t=1.1+i*.6,c=r.querySelector(".boba-c"),k=r.querySelector(".boba-t"),l=r.querySelector(".bsc-lab");
+  /* series names tick in as the voice says them */
+  q(".boba-row").forEach((r,i)=>{const t=[1.78,2.44,3.55][i],c=r.querySelector(".boba-c"),k=r.querySelector(".boba-t"),l=r.querySelector(".bsc-lab");
     tl.to(c,{strokeDashoffset:0,autoRound:false,duration:.4,ease:"power2.out"},t);
     tl.to(k,{strokeDashoffset:0,autoRound:false,duration:.3,ease:"power2.out"},t+.22);
     tl.fromTo(l,{clipPath:"inset(0% 100% 0% 0%)",x:-18},{clipPath:"inset(0% -2% 0% 0%)",x:0,duration:.6,ease:"expo.out"},t+.08);});

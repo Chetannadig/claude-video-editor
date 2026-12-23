@@ -44,8 +44,9 @@
   tl.set("#shakes-pop",{transformOrigin:"0 0"},0);
   tl.to(["#shakes-pop","#shakes-cam"],{x:-10.5,y:-28,duration:1.9,ease:"sine.inOut"},2.1);
   BSC.rise(tl,"#shakes-head",.4,{stagger:.03});
-  tl.fromTo(".shakes-w .bsc-lab",{yPercent:110},{yPercent:0,duration:.55,ease:"expo.out",stagger:.22},.95);
-  tl.fromTo(".shakes-dot",{scale:0},{scale:1,duration:.3,ease:"power2.out",stagger:.22},1.1);
+  /* names land as the voice says them */
+  gsap.utils.toArray(".shakes-w .bsc-lab").forEach((e,i)=>tl.fromTo(e,{yPercent:110},{yPercent:0,duration:.5,ease:"expo.out"},[1.55,2.05,2.65][i]));
+  gsap.utils.toArray(".shakes-dot").forEach((e,i)=>tl.fromTo(e,{scale:0},{scale:1,duration:.3,ease:"power2.out"},[1.95,2.55][i]));
   window.__timelines["shakes"]=tl;
 })();
 </script>
