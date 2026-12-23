@@ -32,6 +32,7 @@ AI-generated for this reel in the style of the supplied photos and menu, with an
 
 ## Checked on the finished file
 - 1,350 frames, 45.0 s, no black or frozen frames, background is pure white.
+- Logo found in all 1,350 frames; food rushes past behind it for about a second in the finale.
 - Loudness -14.3 LUFS, peak -1.6 dBTP. Sound lines up with the picture.
 - A speech recogniser understood the voiceover in every scene.
 

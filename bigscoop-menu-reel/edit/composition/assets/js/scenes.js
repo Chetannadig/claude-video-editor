@@ -122,18 +122,18 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
  const B=stack("burger",LSC.burger), W=stack("sandwich",LSC.sandwich);
  const s1=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}),s2=el(S,"a sh",{width:"640px",height:"100px",zIndex:1}); gsap.set([s1,s2],{x:220,y:1398,scale:0});
  const flag=(x,z)=>{const f=img(S,"flag",{h:235,x:540,y:x,b:1,z});gsap.set(f,{rotation:0});return f};
- /* burger: layers rain down and squash together */
+ /* burger: layers are tossed in from both sides, clear of the logo, and squash together */
  gsap.set(B.g,{x:540,y:1080}); tl.to(s1,{scale:1,duration:.4},30.05);
- [...B.e].reverse().forEach((e,i)=>{const a=30.02+i*.13; tl.fromTo(e,{y:-1500,rotation:i%2?16:-16},{y:e.shut,rotation:0,duration:.34,ease:"power2.in"},a).to(e,{scaleY:.86,scaleX:1.05,duration:.06},a+.34).to(e,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1.2,.5)"},a+.4)});
+ [...B.e].reverse().forEach((e,i)=>{const a=30.02+i*.13,bx=gsap.getProperty(e,"x"); tl.fromTo(e,{x:bx+(i%2?1050:-1050),rotation:i%2?40:-40},{x:bx,rotation:0,duration:.34,ease:"power2.out"},a).fromTo(e,{y:e.shut-190},{y:e.shut,duration:.34,ease:"power3.in"},a).to(e,{scaleY:.86,scaleX:1.05,duration:.06},a+.34).to(e,{scaleY:1,scaleX:1,duration:.3,ease:"elastic.out(1.2,.5)"},a+.4)});
  const f1=flag(LAYERS.flagB,3), f2=flag(LAYERS.flagS,7); const fy=e=>gsap.getProperty(e,"y");
- const q1=fy(f1),q2=fy(f2); tl.fromTo(f1,{y:q1-900,opacity:0},{y:q1,opacity:1,duration:.3,ease:"power3.in"},31.0).to(f1,{rotation:5,duration:.08},31.3).to(f1,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},31.38);
+ const q1=fy(f1),q2=fy(f2); tl.fromTo(f1,{y:q1-150,opacity:0},{y:q1,opacity:1,duration:.3,ease:"power3.in"},31.0).to(f1,{rotation:5,duration:.08},31.3).to(f1,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},31.38);
  /* it opens for a beat, then swaps for the sandwich */
  const rb=new Ring(S,"magenta",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,6]}); tl.set(rb,{o:1},31.0).to(rb,{s:860,duration:.45,ease:"back.out(1.6)"},31.0).to(rb,{roll:-8,duration:.7},31.45).to(rb,{y:800,s:20,duration:.25,ease:"power2.in"},31.86).set(rb,{o:0},32.12);
  tl.to([B.g,f1],{x:"-=1100",rotation:-25,duration:.42,ease:"power3.in"},31.72).to(s1,{scale:0,duration:.3},31.72);
  gsap.set(W.g,{x:540,y:1080}); tl.to(s2,{scale:.8,opacity:.7,duration:.4},32.05);
  W.e.forEach((e,i)=>{const bx=gsap.getProperty(e,"x");tl.fromTo(e,{x:bx+(i%2?1100:-1100),y:e.open,rotation:i%2?50:-50},{x:bx,y:e.open,rotation:i%2?3:-3,duration:.55,ease:"back.out(1.25)"},31.88+i*.05);tl.to(e,{y:e.open+(i%2?14:-14),duration:.6,ease:"sine.inOut"},32.7)});
  [...W.e].reverse().forEach((e,i)=>{const a=33.12+i*.1;tl.to(e,{y:e.shut,rotation:0,duration:.24,ease:"power3.in"},a).to(e,{scaleY:.88,duration:.05},a+.24).to(e,{scaleY:1,duration:.25,ease:"elastic.out(1.1,.5)"},a+.29)}); tl.to(s2,{scale:1,opacity:1,duration:.5},33.2).to(W.g,{scale:1.4,duration:.55,ease:"back.out(1.5)"},33.66);
- const ez=33.12+W.n*.1+.2; tl.fromTo(f2,{y:q2-900,opacity:0},{y:q2,opacity:1,duration:.26,ease:"power3.in"},ez).to(f2,{rotation:-5,duration:.08},ez+.26).to(f2,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},ez+.34);
+ const ez=33.12+W.n*.1+.2; tl.fromTo(f2,{y:q2-150,opacity:0},{y:q2,opacity:1,duration:.26,ease:"power3.in"},ez).to(f2,{rotation:-5,duration:.08},ez+.26).to(f2,{rotation:0,duration:.5,ease:"elastic.out(1,.35)"},ez+.34);
  const rs=new Ring(S,"cyan",{x:540,y:1310,s:200,tilt:70,o:0,z:[2,30]}); tl.set(rs,{o:1},ez).to(rs,{s:880,duration:.4,ease:"back.out(1.6)"},ez).to(rs,{roll:8,duration:.5},ez+.4).to(rs,{s:1,duration:.25,ease:"power2.in"},T.s6-.3).set(rs,{o:0},T.s6-.04);
  new Burst(S,["g-basil","g-tomato","g-capsicum","g-paneer"],{x:540,y:1080,n:16,seed:71,v:[800,1300],g:2000,size:[50,110],life:1,spread:200,z:2}).go(tl,30.95);
  new Burst(S,["g-mint","g-tomato","g-paneer","g-basil"],{x:540,y:1080,n:16,seed:72,v:[800,1300],g:2000,size:[50,110],life:1,spread:200,z:2}).go(tl,ez);

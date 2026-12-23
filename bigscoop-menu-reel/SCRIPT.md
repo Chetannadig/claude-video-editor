@@ -27,7 +27,7 @@ and the rings carry the viewer from one scene to the next.
 | 2 | 4.8-19.2 | Nine drink families circle on a carousel, all in view the whole time. Each one swings to the front as it is named, then all nine snap into one labelled frame. | "Let's start with a sip! Milk boba. Popping fizz. Cream shakes. Boba slushie. Coffee boba. Fruity boba. Cold coffee. Hot coffee. And cool refreshers!" |
 | 3 | 19.2-27 | "GO KOREAN" fills the frame. A giant wheel swings up the ramen, the ramen corn dog and the gochujang momos, each inside a turning ring. | "Now, go Korean! Fiery ramen, crunchy ramen corn dogs, and gochujang paneer momos." |
 | 4 | 27-31.2 | A whole pizza rolls in onto branded paper, spins, and its slices open like a flower. The five menu pizzas tick by. | "Pizza, five ways! Hot, cheesy, and made to share." |
-| 5 | 31.2-36 | Burger layers rain down and stack. The sandwich floats apart, then closes layer by layer. Both get a logo pick. | "Burgers, stacked high. Sandwiches, packed layer by layer." |
+| 5 | 31.2-36 | Burger layers fly in from both sides and stack. The sandwich floats apart, then closes layer by layer. Both get a logo pick. | "Burgers, stacked high. Sandwiches, packed layer by layer." |
 | 6 | 36-39.6 | Fries, waffle and scoops, three quick hits. | "Fries to share. Waffles and scoops to finish!" |
 | 7 | 39.6-45 | The whole menu circles the logo. Handle and location. | "Big Scoop Cafe, Shivamogga. Come hungry!" |
 
