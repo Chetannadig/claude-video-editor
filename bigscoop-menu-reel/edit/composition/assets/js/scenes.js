@@ -45,7 +45,7 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
 {const S=$("#s2"); show(S,4.55,T.s3+.4);
  const F=[["d1","Milk Boba","Taro  ·  Rose  ·  Thai  ·  Matcha","#EBDDF8","p-dark","magenta"],["d2","Popping Boba Fizz","Passion Fruit  ·  Berry Burst  ·  Blue Blush","#FFEBC2","p-orange","gold"],["d3","Boba Cream Shakes","Oreo  ·  Taro  ·  Biscoff Bliss  ·  Nutella","#ECEAF3","p-dark","cyan"],["d4","Boba Slush","Cool Blue  ·  Green Apple  ·  Strawberry Slurp","#CDEEFF","p-blue","magenta"],["d5","Coffee Boba","Iced Coffee  ·  Iced Mocha  ·  Belgian Chocolate","#F2E0CD","p-dark","gold"],["d6","Fruity Boba","Loving Litchi  ·  Cool Cranberry","#FFD5DB","p-red","cyan"],["d7","Cold Coffee & Shakes","Frappes  ·  Brownie Burst  ·  French Vanilla","#EBDFD8","g-cookie","magenta"],["d8","Hot & Iced Coffee","Cappuccino  ·  Cafe Latte  ·  Filter Coffee","#F8E8D3","g-bean","gold"],["d9","Refreshers & Tea","Virgin Mojito  ·  Iced Tea  ·  Chai","#DEF4CF","g-lime","cyan"]];
  const at=[6.62,7.85,8.95,10.12,11.46,12.4,13.46,14.38,15.18], N=9, V0=6.6;
- const h0=text(S,"Let's start|with a sip!",{y:388,size:82}); rise(tl,h0,4.95); drop(tl,h0,6.32);
+ const h0=text(S,"Let's start with a sip!",{y:408,size:80}); rise(tl,h0,4.95); drop(tl,h0,6.32);
  /* pastel stage behind the front cup */
  const disc=el(S,"a disc",{width:"640px",height:"640px",zIndex:1,background:"#fff"}); gsap.set(disc,{x:220,y:790,scale:0});
  tl.to(disc,{scale:1,backgroundColor:F[0][3],duration:.6,ease:"back.out(1.4)"},4.95);
@@ -73,7 +73,7 @@ tl.to(L,{scale:.735,duration:4.6,ease:"none"},T.s7+.55);
   new Burst(S,[f[4]],{x:540,y:1230,n:14,seed:20+i,v:[650,1250],g:2300,size:f[4][0]==="g"?[54,96]:[26,62],life:1.0,dir:-90,spread:150,z:i%2?3:25}).go(tl,a-.04);
   const n=text(S,f[1],{y:398,size:f[1].length>16?80:92}),s=el(S,"sub",{top:"510px",zIndex:5});s.textContent=f[2];rise(tl,n,a-.12,{s:.012,d:.4});tl.fromTo(s,{opacity:0,y:22},{opacity:1,y:0,duration:.3,ease:"power3.out"},a+.05);const x=i<8?at[i+1]-.24:16.12;drop(tl,n,x-.06,{s:.003,d:.18});tl.to(s,{opacity:0,y:-18,duration:.16},x-.04)});
  const hq=text(S,"What's your sip?",{y:402,size:100}); rise(tl,hq,16.45,{s:.015}); drop(tl,hq,T.s3-.28);
- tl.to(S,{y:-1920,duration:.55,ease:"expo.in"},T.s3-.4);
+ tl.to(S,{y:1920,duration:.55,ease:"expo.in"},T.s3-.4);
 }
 
 /* ---------- 3. Korean: a giant wheel swings each dish up ---------- */
