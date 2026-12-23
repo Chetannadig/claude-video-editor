@@ -19,3 +19,4 @@ html,body{margin:0;background:#fff}
 .pill{position:absolute;left:50%;white-space:nowrap;font-weight:700;border-radius:99px;background:var(--ink);color:#fff}
 .lab{position:absolute;text-align:center;font-weight:700;font-size:29px;line-height:34px;white-space:nowrap}
 .wedge{position:absolute;inset:0;background-size:100% 100%}
+.arc{border-radius:50%;background:conic-gradient(var(--mag) 0 84deg,transparent 84deg 120deg,var(--gold) 120deg 204deg,transparent 204deg 240deg,var(--cyan) 240deg 324deg,transparent 324deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--w) - .5px),#000 calc(100% - var(--w) + .5px) calc(100% - 1px),transparent);mask:radial-gradient(closest-side,transparent calc(100% - var(--w) - .5px),#000 calc(100% - var(--w) + .5px) calc(100% - 1px),transparent)}

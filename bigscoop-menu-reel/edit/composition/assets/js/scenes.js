@@ -97,21 +97,21 @@ tl.to(L,{scale:.9,duration:4.6,ease:"none"},T.s7+.55);
 
 /* ---------- 4. pizza rolls in and opens like a flower ---------- */
 {const S=$("#s4"); show(S,T.s4-.35,T.s5+.3);
- const cy=1000,R=790,bd=img(S,"board",{w:960,x:540,y:cy,z:2}),wrap=el(S,"a",{width:R+"px",height:R+"px",zIndex:4}); gsap.set(wrap,{x:540-R/2,y:cy-R/2,transformOrigin:"50% 50%"});
- const ring=new Ring(S,"gold",{x:540,y:cy,s:200,tilt:0,o:0,z:[1,1]}), ring2=new Ring(S,"magenta",{x:540,y:cy,s:200,tilt:0,o:0,z:[1,1]});
+ const cy=1085,R=700,bd=img(S,"board",{w:950,x:540,y:cy,z:2}),wrap=el(S,"a",{width:R+"px",height:R+"px",zIndex:4}); gsap.set(wrap,{x:540-R/2,y:cy-R/2,transformOrigin:"50% 50%"});
+ const arcs=[[1006,16,0],[1046,9,60]].map(([d,w,o])=>{const e=el(S,"a arc",{width:d+"px",height:d+"px",zIndex:1});e.style.setProperty("--w",w+"px");gsap.set(e,{x:540-d/2,y:cy-d/2,rotation:o,scale:0});return e});
  tl.fromTo(bd,{scale:0,rotation:-40},{scale:1,rotation:0,duration:.55,ease:"back.out(1.5)"},25.62);
  const sp=el(wrap,"a",{width:R+"px",height:R+"px"}); gsap.set(sp,{transformOrigin:"50% 50%"});
  tl.fromTo(wrap,{x:1250,rotation:0},{x:540-R/2,rotation:-420,duration:.85,ease:"power3.out"},25.62);
  tl.fromTo(sp,{rotation:0},{rotation:-46,duration:3.6,ease:"none"},26.4);
- const n=6,a0=PIZZA_A0; for(let i=0;i<n;i++){const w=el(sp,"wedge",{backgroundImage:"url(assets/img/f4.webp)"}),p=["50% 50%"];for(let k=0;k<=6;k++){const a=(a0+i*60+k*10)*Math.PI/180;p.push(`${50+75*Math.cos(a)}% ${50+75*Math.sin(a)}%`)}w.style.clipPath=`polygon(${p.join(",")})`;
-  const m=(a0+i*60+30)*Math.PI/180,o={x:Math.cos(m)*62,y:Math.sin(m)*62};
+ const n=PIZZA_CUTS.length; for(let i=0;i<n;i++){const w=el(sp,"wedge",{backgroundImage:"url(assets/img/f4.webp)"}),p=["50% 50%"],a0=PIZZA_CUTS[i],da=((PIZZA_CUTS[(i+1)%n]-a0+360)%360)||360;for(let k=0;k<=6;k++){const a=(a0+da*k/6)*Math.PI/180;p.push(`${50+75*Math.cos(a)}% ${50+75*Math.sin(a)}%`)}w.style.clipPath=`polygon(${p.join(",")})`;
+  const m=(a0+da/2)*Math.PI/180,o={x:Math.cos(m)*40,y:Math.sin(m)*40};
   tl.to(w,{...o,duration:.5,ease:"back.out(2.6)"},26.52+i*.035).to(w,{x:o.x*.35,y:o.y*.35,duration:.4,ease:"power2.inOut"},27.6+i*.03).to(w,{x:o.x*1.25,y:o.y*1.25,duration:.45,ease:"back.out(2)"},28.05+i*.03)}
- tl.set([ring,ring2],{o:1},26.45).to(ring,{s:1085,duration:.5,ease:"back.out(1.5)"},26.45).to(ring2,{s:1230,duration:.6,ease:"back.out(1.5)"},26.52).to(ring,{tilt:14,roll:140,duration:3,ease:"sine.inOut"},26.95).to(ring2,{tilt:26,roll:-120,duration:3,ease:"sine.inOut"},26.95);
+ arcs.forEach((e,i)=>tl.to(e,{scale:1,rotation:i?-200:240,duration:.9,ease:"back.out(1.2)"},26.4+i*.06).to(e,{rotation:i?-420:470,duration:2.6,ease:"none"},27.3+i*.06));
  new Burst(S,["g-basil","g-olive","g-tomato","g-capsicum","g-paneer","g-chilli"],{x:540,y:cy,n:24,seed:61,v:[900,1600],g:1300,size:[60,130],life:1.35,z:6,blur:4}).go(tl,26.5);
- const h=text(S,"Pizza, 5 ways",{y:392,size:116}); rise(tl,h,25.9);
- ["Double Cheese Margherita","Corn & Cheese","K-Pop","Garden Fresh Veg","Tandoori Paneer"].forEach((t,i)=>{const p=el(S,"pill",{top:"1432px",zIndex:9,fontSize:"46px",lineHeight:"58px",padding:"12px 40px"}); p.textContent=t; const a=26.62+i*.56; gsap.set(p,{xPercent:-50}); tl.fromTo(p,{y:70,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.26,ease:"back.out(1.8)"},a); if(i<4)tl.to(p,{y:-60,opacity:0,scale:.85,duration:.16,ease:"power2.in"},a+.42)});
+ const h=text(S,"Pizza, 5 ways",{y:386,size:104}); rise(tl,h,25.9);
+ ["Double Cheese Margherita","Corn & Cheese","K-Pop","Garden Fresh Veg","Tandoori Paneer"].forEach((t,i)=>{const p=el(S,"pill",{top:"520px",zIndex:9,fontSize:"40px",lineHeight:"50px",padding:"7px 34px"}); p.textContent=t; const a=26.62+i*.56; gsap.set(p,{xPercent:-50}); tl.fromTo(p,{y:70,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.26,ease:"back.out(1.8)"},a); if(i<4)tl.to(p,{y:-60,opacity:0,scale:.85,duration:.16,ease:"power2.in"},a+.42)});
  drop(tl,h,T.s5-.38); tl.to(S.querySelectorAll(".pill"),{scale:0,duration:.25,ease:"power2.in"},T.s5-.36);
- tl.to(wrap,{scale:0,rotation:-700,duration:.45,ease:"power3.in"},T.s5-.42).to(bd,{scale:0,duration:.35,ease:"power3.in"},T.s5-.36).to([ring,ring2],{s:1,duration:.35,ease:"power3.in"},T.s5-.4).set([ring,ring2],{o:0},T.s5);
+ tl.to(wrap,{scale:0,rotation:-700,duration:.45,ease:"power3.in"},T.s5-.42).to(bd,{scale:0,duration:.35,ease:"power3.in"},T.s5-.36).to(arcs,{scale:0,duration:.35,ease:"power3.in"},T.s5-.38);
 }
 
 /* ---------- 5. burger and sandwich, layer by layer ---------- */
