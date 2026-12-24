@@ -1,6 +1,6 @@
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter,butter,sosfilt,fftconvolve
-SR=48000; DUR=33.0; N=int(SR*DUR); rng=np.random.default_rng(7)
+SR=48000; DUR=35.0; N=int(SR*DUR); rng=np.random.default_rng(7)
 mus=np.zeros((N+SR*3,2)); fx=np.zeros((N+SR*3,2)); vo=np.zeros((N+SR*3,2))
 def put(b,t,x,g=1,p=0):
     i=int(t*SR); 
@@ -30,12 +30,12 @@ def snap():
 def shak(d=.07):
     t=np.arange(int(SR*d))/SR; return filt(rng.normal(0,1,len(t)),7000,'high')*np.exp(-t*60)*np.minimum(1,t/.008)
 B=.6; CH={'C':[60,64,67,72],'G':[59,62,67,71],'Am':[60,64,69,72],'F':[60,65,69,72],'Em':[59,64,67,71],'Dm':[62,65,69,74]}; RT={'C':48,'G':43,'Am':45,'F':41,'Em':40,'Dm':50}
-prog=['C','G','Am','F','C','Em','F','G','C','Am','F','G','C','C']
+prog=['C','G','Am','F','C','Em','F','G','C','Am','F','G','C','G']
 mel=[[(0,76),(1,79),(1.5,76),(2.5,72),(3,74)],[(0,74),(1.5,71),(2,74),(3,79)],[(0,76),(.5,77),(1,76),(2,72),(3,69)],[(0,72),(1,69),(2,72),(2.5,74),(3,76)],
 [(0,79),(1,76),(1.5,79),(2.5,84),(3,83)],[(0,79),(1.5,76),(2,79),(3,83)],[(0,81),(.5,79),(1,77),(2,76),(3,77)],[(0,79),(1,74),(2,79),(2.5,81),(3,83)]]
 for bar,c in enumerate(prog):
     t0=bar*4*B; full=bar>=1
-    if t0>=31.2: 
+    if t0>=33.6: 
         break
     for s,(e,ns) in enumerate([(0,'d'),(1,'d'),(1.5,'u'),(2.5,'u'),(3,'d'),(3.5,'u')]):
         if bar==0 and e<1.5 and False: continue
@@ -49,7 +49,7 @@ for bar,c in enumerate(prog):
     for q,m in mel[bar%8]:
         put(mus,t0+q*B,bell(m+12),.06,.35)
         if full: put(mus,t0+q*B,piz(m),.13,.1)
-te=31.2
+te=33.6
 for i,m in enumerate([48,60,64,67,72,76,79,84]): put(mus,te+i*.035,uke(m,1.8) if m>50 else bass(48,1.4),.24 if m>50 else .5,-.2)
 for i,m in enumerate([84,88,91,96]): put(mus,te+i*.07,bell(m),.09,.3)
 put(mus,te,kick(),.5)
@@ -83,6 +83,7 @@ mus=rev(mus,.22); fx=rev(fx,.18)
 v,sr=sf.read('vo.wav'); v=v if v.ndim==1 else v.mean(1); assert sr==SR
 for a,b,t in json.load(open('vo.json')):
     s=v[int(a*SR):int(b*SR)].copy(); k=int(.012*SR); s[:k]*=np.linspace(0,1,k); s[-k:]*=np.linspace(1,0,k); put(vo,t,s,1)
+d,_=sf.read('vo2/date20_1.wav'); put(vo,28.2,d,.95)
 env=np.abs(vo).max(1); env=sosfilt(butter(1,5,fs=SR,output='sos'),env); env=np.maximum.reduce([np.roll(env,-int(.1*SR)),env,np.roll(env,int(.15*SR))]); duck=1-.5*np.clip(env/.06,0,1); duck=sosfilt(butter(1,4,fs=SR,output='sos'),duck-1)+1
 mus/=np.abs(mus).max(); 
 for n,b in (('mus',mus),('fx',fx),('vo',vo)): print(n,'rms',20*np.log10(np.sqrt((b[:N]**2).mean())+1e-9),'pk',np.abs(b).max())
