@@ -1,0 +1,119 @@
+<!doctype html><meta charset=utf-8><title>BigScoop festival offers</title>
+<style>
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-ext-400-normal.woff2);unicode-range:U+20B9}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2);unicode-range:U+20B9}
+:root{--ink:#22104f;--mag:#e92bb5;--gold:#ffc12e;--cyan:#1cc8ea;--vio:#6a2be0;--paper:#fff}
+*{box-sizing:border-box;margin:0}body{background:#777;font-family:Bri;font-weight:700;color:var(--ink)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:30px}
+.a{position:absolute}.sh{font-family:Shrik;font-weight:400;line-height:.9}
+.logo{position:absolute;background:#fff;border-radius:34px;display:flex;align-items:center;justify-content:center}
+.logo img{display:block}
+.price{font-family:Shrik;font-weight:400;line-height:1;white-space:nowrap}
+.disc{position:absolute;border-radius:50%;background:#fff;border:var(--b,16px) solid var(--c);box-shadow:0 0 0 7px var(--ink),inset 0 0 0 7px var(--ink)}
+.f{position:absolute;filter:drop-shadow(0 10px 9px #22104f4d)}
+.plus{position:absolute;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.plus:before,.plus:after{content:"";position:absolute;background:#fff;border-radius:9px;left:22%;right:22%;top:43%;bottom:43%}.plus:after{transform:rotate(90deg)}
+.t{position:absolute;text-align:center;line-height:1.08}.t i,.l i{font-style:normal;font-weight:500;opacity:.85;font-size:.76em}
+.l{position:absolute;line-height:1.12}
+.pick{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:.18em .75em .24em;font-weight:700}
+svg.bg{position:absolute;inset:0}
+</style><body><script>
+const I=n=>`img/${n}.webp`, R={d1:659/1150,d2:623/1150,d3:625/1150,d5:775/1150,d6:586/1150,d7:564/1150,d8:1277/900,hotchoc:1277/900,f1:1600/1350,f4:1,f5a:633/1100,f7:1200/1020,f9:1000/1176,
+ rings:878/493,shots:807/739,brownie:826/570,fries:741/763,mosambi:685/1150,litchi:685/1150,peach:685/1150,lemontea:685/1150};
+// food by centre x and base y, height h
+const F=(n,cx,by,h,rot=0,z=2)=>`<img class=f src=${I(n)} style="height:${h}px;left:${cx}px;top:${by-h}px;transform:translateX(-50%) rotate(${rot}deg);z-index:${z}">`;
+const D=(cx,cy,d,c,b=16)=>`<div class=disc style="left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;--c:var(--${c});--b:${b}px"></div>`;
+const plus=(x,y,s=84)=>`<div class=plus style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:5"></div>`;
+const T=(cx,y,w,fs,h,st='')=>`<div class=t style="left:${cx-w/2}px;top:${y}px;width:${w}px;font-size:${fs}px;${st}">${h}</div>`;
+const Lx=(x,y,fs,h,st='')=>`<div class=l style="left:${x}px;top:${y}px;font-size:${fs}px;${st}">${h}</div>`;
+const logo=(x,y,w)=>`<div class=logo style="left:${x}px;top:${y}px;width:${w}px;height:${w*.42}px;border-radius:${w*.1}px;z-index:6"><img src=${I('logo')} style="width:${w*.9}px"></div>`;
+const OR=' <i>or</i> ', B=OR.trim()&&' <i>or</i><br>';
+const rays=(cx,cy,c,n=18)=>{let p='';for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+.5)/n*6.2832,r=2000;p+=`M${cx} ${cy}L${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}L${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}Z`}return `<svg class=bg viewBox="0 0 1080 1350"><path d="${p}" fill="${c}"/></svg>`};
+const flake=(x,y,r,o=1)=>{let p='';for(let i=0;i<6;i++)p+=`<g transform="rotate(${i*60})"><path d="M0 0V${-r}M0 ${-r*.55}l${r*.25} ${-r*.22}M0 ${-r*.55}l${-r*.25} ${-r*.22}"/></g>`;return `<g transform="translate(${x} ${y}) rotate(12)" stroke="#fff" stroke-width="${Math.max(4,r*.11)}" stroke-linecap=round fill=none opacity=${o}>${p}</g>`};
+const snow=(a)=>`<svg class=bg viewBox="0 0 1080 1350">${a.map(q=>flake(...q)).join('')}</svg>`;
+const s=(bg,h,col='')=>document.body.insertAdjacentHTML('beforeend',`<div class=s style="background:${bg};${col}">${h}</div>`);
+const P=(x,y,fs,v,c='var(--ink)')=>`<div class="a price" style="left:${x}px;top:${y}px;font-size:${fs}px;color:${c}">₹${v}</div>`;
+const foot=(c)=>Lx(0,1286,30,'@bigscoopcafe.shivamogga',`width:1080px;text-align:center;font-weight:600;color:${c}`);
+
+// 1 cover
+s('var(--vio)',rays(540,900,'#7a3cf0')+logo(300,56,480)+
+ `<div class="t sh" style="left:0;width:1080px;top:300px;font-size:190px;line-height:.92;color:var(--gold)">Festival<br>Menu</div>`+
+ T(540,672,1000,46,'5 offers, from ₹79 to ₹499','color:#fff')+
+ D(215,1010,350,'mag',26)+D(865,1010,350,'cyan',26)+D(540,1000,450,'gold',32)+
+ F('d1',150,1150,350,-7)+F('fries',272,1165,235,5,3)+F('d6',930,1150,350,7)+F('f9',815,1165,240,-3,3)+F('f4',540,1155,330,0,2)+F('f5a',425,1205,310,-3,4)+F('f1',668,1205,265,0,4)+
+ T(540,1240,700,40,`Swipe to see every offer <svg width=64 height=30 viewBox="0 0 64 30" fill=none stroke=currentColor stroke-width=6 stroke-linecap=round stroke-linejoin=round><path d="M3 15H59M47 4L59 15L47 26"/></svg>`,'color:#fff'));
+
+// 2 499
+s('var(--gold)',rays(300,300,'#ffcd57')+logo(712,50,310)+Lx(64,62,50,'Festival Menu')+P(50,150,238,499)+
+ Lx(732,212,42,'4 items.<br>Pick any 1<br>from each ring.')+
+ D(285,600,290,'mag')+D(795,600,290,'cyan')+D(285,1010,290,'cyan')+D(795,1010,290,'mag')+
+ F('d1',195,715,275,-6)+F('d6',375,715,275,6)+F('d7',285,735,300,0,3)+
+ F('fries',725,705,195,-5)+F('rings',845,738,150,0,3)+
+ F('f4',285,1115,225)+F('f5a',165,1150,215,-3,3)+F('f1',400,1150,190,0,3)+
+ F('f9',735,1120,255,-3)+F('brownie',868,1145,150,0,3)+
+ T(285,758,480,40,'Milk Boba'+OR+'Popping<br>Boba'+OR+'Milkshake')+T(795,758,480,40,'Any 1 fry item')+
+ T(285,1170,480,40,'Pizza'+OR+'Burger<br><i>or</i> Ramen')+T(795,1170,480,40,'Ice Cream Scoop<br><i>or</i> Brownie')+
+ plus(540,600)+plus(540,1010)+plus(540,808)+foot('var(--ink)'));
+
+// 3 399
+const row=(y,c,foods,h)=>D(250,y,250,c)+foods+Lx(500,y-100,68,h,'height:200px;display:flex;flex-direction:column;justify-content:center;line-height:1.1');
+s('#ff5fc6',rays(300,300,'#ff76cf')+logo(712,50,310)+Lx(64,62,50,'Festival Menu')+P(50,150,238,399)+
+ Lx(732,212,42,'3 items.<br>Pick any 1<br>from each ring.')+
+ row(580,'gold',F('d7',180,700,270,-4)+F('f9',312,700,200,3,3),'<span>Milkshake <i>or</i></span><span>Sundae</span>')+
+ row(860,'cyan',F('fries',250,968,235),'<span>French Fries</span><span style="font-size:50px;font-weight:600">Salted <i>or</i> Peri Peri</span>')+
+ row(1140,'gold',F('f4',250,1235,200)+F('f5a',140,1258,195,-3,3)+F('f1',352,1258,165,0,3),'<span>Pizza <i>or</i> Burger</span><span><i>or</i> Ramen</span>')+
+ plus(540,720,76)+plus(540,1000,76)+foot('var(--ink)'));
+
+// 4 299
+s('#1a1560',snow([[90,560,38,.5],[985,520,54,.55],[540,585,26,.5],[640,110,28,.6]])+logo(712,50,310)+Lx(64,62,50,'Winter Special','color:var(--cyan)')+P(50,150,238,299,'#fff')+
+ Lx(732,212,42,'2 items.<br>Pick any 1<br>from each ring.','color:#fff')+
+ D(285,770,450,'mag',24)+D(795,770,450,'gold',24)+
+ F('hotchoc',245,780,265,-3)+F('d8',330,970,265,3,3)+
+ F('shots',750,815,275)+F('rings',835,960,200,0,3)+
+ plus(540,770,96)+
+ T(285,1045,500,48,'Hot Chocolate<br><i>or</i> Coffee','color:#fff')+T(795,1045,520,46,'Onion Rings <i>or</i><br>Potato Cheese Shots','color:#fff')+
+ T(540,1185,900,34,'Any drink from our hot chocolate or coffee series','color:var(--cyan);font-weight:600')+foot('#fff'));
+
+// 5 199
+s('var(--cyan)',rays(540,850,'#45d6f2')+snow([[640,110,28,.9],[80,520,34,.8],[1000,500,40,.8],[540,620,26,.8]])+logo(712,50,310)+Lx(64,62,50,'Winter Special')+P(50,150,238,199)+
+ Lx(732,212,42,'2 drinks.<br>You get both.')+
+ D(290,850,440,'vio',24)+D(790,850,440,'mag',24)+F('d1',290,1085,570,-4)+F('d6',790,1085,570,4)+plus(540,850,110)+
+ T(290,1118,480,64,'1 Milk Boba')+T(790,1118,480,64,'1 Fizz')+foot('var(--ink)'));
+
+// 6 79
+const g=(x,n,h)=>F(n,x,1040,450)+T(x,1072,260,46,h);
+s('#c8ee4a',rays(540,820,'#d5f56c')+snow([[640,110,28,.95],[985,500,36,.95],[70,500,28,.95]])+logo(712,50,310)+Lx(64,62,50,'Winter Special')+P(50,140,300,79)+
+ Lx(732,212,54,'Pick any<br>1 drink')+
+ `<div class=a style="left:-40px;right:-40px;top:720px;height:290px;background:#fff;border:16px solid var(--vio);box-shadow:0 0 0 7px var(--ink),inset 0 0 0 7px var(--ink)"></div>`+
+ g(145,'mosambi','Cool<br>Mosambi')+g(408,'litchi','Litchi')+g(672,'peach','Peach<br>Iced Tea')+g(935,'lemontea','Lemon<br>Iced Tea')+foot('var(--ink)'));
+
+// 7 all in one
+const box=(x,y,w,h,c)=>`<div class=a style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};border-radius:30px"></div>`;
+const c4=(x,y,c,foods,h,d=150)=>D(x,y,d,c,9)+foods+T(x,y+d/2+18,250,27,h);
+s('var(--vio)',rays(540,150,'#7a3cf0')+logo(40,34,340)+`<div class="a sh" style="left:420px;top:68px;font-size:84px;color:var(--gold);white-space:nowrap">Festival Menu</div>`+
+ // 499
+ box(30,200,1020,292,'var(--gold)')+P(52,218,92,499)+Lx(60,338,33,'4 items<br>Pick any 1<br>from each')+
+ c4(400,292,'mag',F('d1',362,354,138,-5)+F('d6',440,354,138,5)+F('d7',400,362,148,0,3),'Milk Boba <i>or</i><br>Popping Boba <i>or</i><br>Milkshake')+
+ c4(592,292,'cyan',F('fries',564,348,102,-4)+F('rings',614,362,68,0,3),'Any 1<br>fry item')+
+ c4(776,292,'mag',F('f4',776,350,106)+F('f5a',726,362,106,-3,3)+F('f1',828,362,86,0,3),'Pizza <i>or</i><br>Burger <i>or</i><br>Ramen')+
+ c4(956,292,'cyan',F('f9',928,350,126,-3)+F('brownie',986,362,68,0,3),'Ice Cream<br>Scoop <i>or</i><br>Brownie')+
+ plus(496,292,38)+plus(684,292,38)+plus(866,292,38)+
+ // 399
+ box(30,510,1020,274,'#ff5fc6')+P(52,528,92,399)+Lx(60,644,33,'3 items<br>Pick any 1<br>from each')+
+ c4(455,605,'gold',F('d7',418,672,148,-4)+F('f9',488,672,110,3,3),'Milkshake<br><i>or</i> Sundae')+
+ c4(695,605,'cyan',F('fries',695,668,132),'French Fries<br>Salted <i>or</i> Peri Peri')+
+ c4(925,605,'gold',F('f4',925,662,110)+F('f5a',872,672,110,-3,3)+F('f1',982,672,95,0,3),'Pizza <i>or</i> Burger<br><i>or</i> Ramen')+
+ plus(575,605,44)+plus(810,605,44)+
+ // winter
+ `<div class="a sh" style="left:0;width:1080px;text-align:center;top:808px;font-size:62px;color:#fff">Winter Special</div>`+snow([[260,836,26],[820,836,26]])+
+ box(30,884,590,230,'#1a1560')+P(50,900,70,299,'#fff')+Lx(56,990,29,'2 items<br>Pick any 1<br>from each','color:#fff')+
+ D(332,956,114,'mag',8)+F('hotchoc',316,960,68,-3)+F('d8',348,1010,70,3,3)+D(518,956,114,'gold',8)+F('shots',500,964,74)+F('rings',532,1008,54,0,3)+plus(425,956,38)+
+ T(332,1026,190,25,'Hot Chocolate<br><i>or</i> Coffee','color:#fff')+T(518,1026,190,25,'Onion Rings <i>or</i><br>Potato Cheese<br>Shots','color:#fff')+
+ box(638,884,412,230,'var(--cyan)')+P(656,900,70,199)+Lx(662,990,29,'You get<br>both drinks')+
+ F('d1',905,1066,166,-4)+F('d6',1000,1066,166,4)+plus(952,1000,34)+T(890,1072,150,25,'Milk Boba')+T(1002,1072,80,25,'Fizz')+
+ box(30,1132,1020,150,'#c8ee4a')+P(50,1158,96,79)+Lx(256,1156,32,'Pick<br>any 1<br>drink','line-height:1.02')+
+ [[393,'mosambi','Cool<br>Mosambi'],[584,'litchi','Litchi'],[726,'peach','Peach<br>Iced Tea'],[899,'lemontea','Lemon<br>Iced Tea']].map(([x,n,h])=>F(n,x,1267,118)+Lx(x+41,1168,23,h,'height:80px;display:flex;align-items:center')).join('')+
+ Lx(0,1296,30,'@bigscoopcafe.shivamogga','width:1080px;text-align:center;font-weight:600;color:#fff'));
+</script>
