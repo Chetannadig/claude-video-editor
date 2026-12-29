@@ -1,0 +1,5 @@
+# participants (including children) are visible in the finished video: keep it out of the public repository
+*.mp4
+*.mov
+*.jpg
+*.png
