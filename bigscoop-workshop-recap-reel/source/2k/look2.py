@@ -4,7 +4,7 @@ import numpy as np, cv2
 W4='/tmp/claude-0/s/294478665487/scratchpad/w4'; W,H=1440,2560; K=W/1080.; cv2.setNumThreads(1)
 def ease(t): t=np.clip(t,0,1); return t*t*(3-2*t)
 # per shot: k0 = first SR frame used, zoom start/end, focus (0..1 of frame), exposure, wb (r,g,b), contrast, saturation, yellow tame
-D=dict(z=(1.03,1.06),f=(.5,.45),fo=None,ex=1.0,wb=(1.,1.,1.),co=1.0,sat=1.0,ye=.42,yg=1.6,yt=.30)
+D=dict(z=(1.03,1.06),f=(.5,.45),fo=None,ex=1.0,wb=(1.,1.,1.),co=1.0,sat=1.0,ye=.42,yg=1.6,yt=.30,fill=0.,veil=0.)
 LOOK={
  's01':dict(z=(1.10,1.12),f=(.45,.40),ex=1.02,wb=(.985,1.,1.06)),
  's02':dict(z=(1.02,1.06),f=(.5,.40),ex=1.00,wb=(1.0,1.,1.0)),
@@ -26,6 +26,11 @@ LOOK={
  's18':dict(z=(1.09,1.09),f=(.45,.4),ex=1.02,wb=(.985,1.,1.06)),
  's20':dict(z=(1.03,1.07),f=(.5,.40),ex=1.02,wb=(.985,1.,1.07)),
  's21':dict(z=(1.03,1.07),f=(.45,.72),ex=1.02,wb=(.985,1.,1.07)),
+ # the game (window light behind the players, so the shaded side is lifted a little)
+ 'g1':dict(z=(1.05,1.15),f=(.42,.58),fo=(.47,.54),ex=1.05,wb=(1.0,1.,1.03),ye=.55,yt=.40,fill=.22,veil=.015),
+ 'g2':dict(z=(1.24,1.38),f=(.42,.62),fo=(.47,.50),ex=1.05,wb=(1.0,1.,1.03),ye=.55,yt=.40,fill=.18,veil=.015),
+ 'g3':dict(z=(1.06,1.13),f=(.46,.50),fo=(.48,.49),ex=1.06,wb=(1.0,1.,1.03),ye=.55,yt=.40,fill=.28,veil=.015),
+ 'g4':dict(z=(1.09,1.13),f=(.32,.48),fo=(.38,.47),ex=1.05,wb=(1.0,1.,1.03),ye=.55,yt=.40,fill=.28,veil=.015),
  's19':dict(z=(1.06,1.10),f=(.5,.3),ex=1.05,wb=(1.01,1.,.97)),
 }
 def par(k): d=dict(D); d.update(LOOK.get(k,{})); return d
@@ -39,6 +44,15 @@ def view(k,i,n,C,w,h,p=None):
 from scipy.interpolate import PchipInterpolator
 _X=np.linspace(0,1.35,4097); _Y=PchipInterpolator([0,.04,.12,.25,.45,.65,.85,1.0,1.35],[.012,.045,.127,.268,.500,.714,.888,.972,.996])(_X).astype(np.float32)
 def _curve(x): return np.interp(x,_X,_Y).astype(np.float32)
+def _guided(I,r,eps):
+    b=lambda a:cv2.blur(a,(2*r+1,2*r+1)); m=b(I); v=b(I*I)-m*m; a=v/(v+eps); return b(a)*I+b(m-a*m)
+def fill(x,k,veil):
+    """window behind the people: take a little lens haze off, then lift only the shaded areas (edge aware, so no glow around heads)"""
+    if veil: x=np.clip((x-veil)/(1-veil),0,None)
+    if k:
+        l=x@np.array([.2126,.7152,.0722],np.float32); h,w=l.shape; s=cv2.resize(l,(w//4,h//4),interpolation=cv2.INTER_AREA); g=_guided(s,24,.004); g=cv2.resize(cv2.GaussianBlur(g,(0,0),2),(w,h),interpolation=cv2.INTER_LINEAR)
+        m=np.clip(1-(g-.10)/.42,0,1); m=m*m*(3-2*m); m*=np.clip(g/.10,0,1)**.7; x=x*(1+k*m)[...,None]
+    return x
 def grade(x,p):
     """x float32 RGB 0..1"""
     x=x*np.array(p['wb'],np.float32)*p['ex']
@@ -73,7 +87,7 @@ def render(k,i,n,src=None,do_grade=True):
     d=l-g1; d=np.sign(d)*np.maximum(np.abs(d)-.004,0); soft=lambda v,m:m*np.tanh(v/m)
     x=x+(soft(d*SHP[0],.055)+soft((g1-g2)*SHP[1],.050)+soft((g2-g3)*SHP[2],.045))[...,None]
     if do_grade:
-        x=grade(np.clip(x,0,1.2),p)
+        x=grade(np.clip(fill(x,p['fill'],p['veil']),0,1.2),p)
         b=cv2.GaussianBlur(np.clip(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA)-.78,0,1),(0,0),9); x=1-(1-x)*(1-cv2.resize(b,(W,H),interpolation=cv2.INTER_LINEAR)*.15)
     return np.clip(x,0,1)
 SHP=(.62,.26,.10)

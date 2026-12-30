@@ -6,7 +6,8 @@ W4=foot.W4; os.makedirs(W4+'/stab',exist_ok=True); cv2.setNumThreads(1)
 # id: clip, first frame, count, path model ('poly',deg) or ('gauss',sigma)
 SHOTS={'s01':('53',0,108,('gauss',16)),'s02':('50',628,44,('poly',1)),'s03':('53',1259,44,('poly',2)),'s04':('68',140,44,('poly',2)),'s05':('85',458,44,('poly',1)),'s06':('41',279,44,('poly',2)),'s07':('54',161,44,('poly',1)),
  's08':('41',0,44,('poly',1)),'s09':('54',545,44,('poly',1)),'s10':('45',0,100,('poly',2)),'s11':('38',77,80,('poly',2)),'s12':('45',539,48,('poly',2)),'s13':('43',242,48,('poly',2)),'s14':('49',368,232,('gauss',34)),
- 's15':('39',368,44,('poly',2)),'s16':('40',188,44,('poly',1)),'s17':('33',118,44,('poly',2)),'s18':('53',368,200,('gauss',14)),'s19':('77',540,50,('poly',1)),'s20':('85',1920,44,('poly',2)),'s21':('85',1788,44,('poly',2))}
+ 's15':('39',368,44,('poly',2)),'s16':('40',188,44,('poly',1)),'s17':('33',118,44,('poly',2)),'s18':('53',368,200,('gauss',14)),'s19':('77',540,50,('poly',1)),'s20':('85',1920,44,('poly',2)),'s21':('85',1788,44,('poly',2)),
+ 'g1':('121',557,97,('gauss',20)),'g2':('121',680,79,('poly',2)),'g3':('121',1799,79,('poly',2)),'g4':('121',1957,60,('gauss',7))}
 # only the wooden wall is tracked; the free part of it changes sides when the child sits up
 MASK={'s01':[(0,[(0,0,1,.15),(.62,0,1,.36)]),(56,[(0,0,1,.13),(0,0,.36,.36)])]}
 def path(G,mask=None):
@@ -33,7 +34,7 @@ def smooth(X,model):
 def mat(p): s=np.exp(p[3]); a=p[2]; return np.array([[s*np.cos(a),-s*np.sin(a),p[0]],[s*np.sin(a),s*np.cos(a),p[1]],[0,0,1]])
 def job(k):
     clip,f0,n,model=SHOTS[k]; raw=foot.decode(clip,f0,n)
-    if raw.shape[2]>470: raw=np.stack([cv2.resize(x,(464,round(464*x.shape[0]/x.shape[1])),interpolation=cv2.INTER_AREA) for x in raw])
+    if raw.shape[2]>470 and clip!='121': raw=np.stack([cv2.resize(x,(464,round(464*x.shape[0]/x.shape[1])),interpolation=cv2.INTER_AREA) for x in raw])
     G=[foot.luma(x) for x in raw]; P=path(G,MASK.get(k)); S=smooth(P,model); h,w=G[0].shape
     # content motion P (scene -> frame i).  want frame i to sit at S[i]:  correction = S[i] * P[i]^-1 (centre based)
     C=np.stack([mat(S[i])@np.linalg.inv(mat(P[i])) for i in range(len(P))]); T=np.array([[1,0,w/2],[0,1,h/2],[0,0,1.]]); Ti=np.linalg.inv(T); C=np.stack([T@c@Ti for c in C])

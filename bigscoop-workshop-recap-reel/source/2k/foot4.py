@@ -13,7 +13,7 @@ if kind=='cell':
     sys.path.insert(0,W4+'/k2'); import re; src=open(W4+'/py/comp.py').read(); CELLS=eval(re.search(r'^CELLS=(\[.*?\]) *\nCW',src,re.S|re.M).group(1)); clip,f0,_=CELLS[int(k)]; out=f'{W4}/cell4/{k}'
 else: clip,f0=SHOTS[k][0],SHOTS[k][1]; out=f'{W4}/sr4/{k}'
 os.makedirs(out,exist_ok=True); a=max(0,f0+i0-3); off=f0+i0-a; raw=foot.decode(clip,a,off+(i1-i0)+3)
-if raw.shape[2]>470: raw=np.stack([cv2.resize(x,(464,round(464*x.shape[0]/x.shape[1])),interpolation=cv2.INTER_AREA) for x in raw])
+if raw.shape[2]>470 and clip!='121': raw=np.stack([cv2.resize(x,(464,round(464*x.shape[0]/x.shape[1])),interpolation=cv2.INTER_AREA) for x in raw])
 F=[x.astype(np.float32) for x in raw]; G=[foot.luma(x) for x in raw]; S={}; t0=time.time()
 wf=None
 if kind=='shot' and k=='s02': import wallfix as wf; wf.BALL=[(c,(r[0]+5,r[1]+5)) for c,r in wf.BALL]
