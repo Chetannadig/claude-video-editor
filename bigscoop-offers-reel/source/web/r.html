@@ -101,7 +101,7 @@ price(s,499,56,1232,182,CHZ,v+4.1,v+.95);sub(s,'4 items,<br>about ₹125 each',6
 // ---------- 4 Happy Meal: burger built in the air
 {const s=scene('b','c',glow(MAN,'#ffe29a'),fl('#ffbe4d','#ee8a10','#cf6f05'));const c=s.cam,v=V.o399+(ALT?-.03:0),q=ALT?.16:0;push(s,'b','c');
 [['g-tomato',70,620,200],['g-olive',1010,760,130],['g-basil',980,520,170]].forEach(([n,x,y,z])=>{const e=bit(c,n,x,y,z,{b:5,z:2});drift(e,S.b,S.c,150,60)});
-ques(s,'Properly hungry?',236,'#6b2a14',v-.02);name(s,HM,318,142,CHO,v+1.0);
+ques(s,'Properly hungry?',236,'#6b2a14',v-.02);name(s,HM,318,ALT?118:142,CHO,v+1.0);
 const sk=ob(c,'d7',205,1120,500,{z:5,sw:.34}),fr=ob(c,'fries',872,1140,330,{z:6,sw:.75});slide(sk,v+1.95+q,-700);slide(fr,v+2.42+q,700,{s:'crunch'});
 // layers: [img, offset up from the table, height]
 const B=ob(c,'b4',545,1150,1,{z:8,rf:0,sw:1}),L=[['b4',0,165],['b3',96,212],['b2',205,232],['b1',318,252]];B.fd.remove();gsap.set(B.sh,{width:430,height:60,left:-215,top:-34});
