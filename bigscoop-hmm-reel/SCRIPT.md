@@ -23,7 +23,7 @@ What it lacks: no dish names, no place, nothing to do next. Ours adds all three.
 | 7.1-8.4 | Hum 4 | Pizza slice lifting, cheese stretching | Hmm... Pizza |
 | 8.4-9.6 | Hum 5 | Ramen lifted with chopsticks, steam | Hmm... Korean Ramen |
 | 9.6-10.8 | Hum 6 | Ramen corn dog, momos, loaded fries (your photos) | Hmm... Corn Dogs / Momos / Fries |
-| 10.8-12.1 | Hum 7 | Your server walks up smiling with a full tray | Hmm... in Kannada |
+| 10.8-12.1 | Hum 7 | Your server walks up smiling with a full tray | None, the smile does the talking |
 | 12.1-12.6 | Silence | The picture goes dark | |
 | 12.6-16.2 | Deep hit | Logo lands. "What's your Hmm?" and the address | Send this to your "Hmm.." friend |
 

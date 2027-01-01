@@ -1,16 +1,12 @@
 {
   "version": 1,
   "historyId": "06c309d1-71b8-4f0f-83c2-a4ca3235cd67",
-  "currentRevision": null,
+  "currentRevision": "6ab3e4bb-2b93-4af0-9f54-1d7e01d28097",
   "pendingChanges": false,
   "files": {
     "assets/fonts/LICENSE-bagel-fat-one.txt": {
       "hash": "3c0c7ba68ec39dba0f2e811cbca3d420c167ef9001c5931ed8e870b53ba5b744",
       "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/3c/3c0c7ba68ec39dba0f2e811cbca3d420c167ef9001c5931ed8e870b53ba5b744"
-    },
-    "assets/fonts/LICENSE-baloo-tamma-2.txt": {
-      "hash": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
-      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/ad/ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860"
     },
     "assets/fonts/LICENSE-chango.txt": {
       "hash": "e98ce988fba1c138f4e7c0c5120809706ab1b24a3c29638ca83ab2ff082e08db",
@@ -59,14 +55,6 @@
     "assets/fonts/bagel-fat-one-latin-400-normal.woff2": {
       "hash": "b5f233f2c9b37f994d98eb072c9258283f7d24d667dd5dc30945e4b6880767eb",
       "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/b5/b5f233f2c9b37f994d98eb072c9258283f7d24d667dd5dc30945e4b6880767eb"
-    },
-    "assets/fonts/baloo-tamma-2-kannada-800-normal.woff2": {
-      "hash": "04e66ba4d30e0b03c0b9841296b22f04f80a14c9153835b05c8cbbf205923100",
-      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/04/04e66ba4d30e0b03c0b9841296b22f04f80a14c9153835b05c8cbbf205923100"
-    },
-    "assets/fonts/baloo-tamma-2-latin-800-normal.woff2": {
-      "hash": "e7eff8abbb9c8686763d109c814fb3463463ee6c6ecbb9c7113f323e2262a046",
-      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e7/e7eff8abbb9c8686763d109c814fb3463463ee6c6ecbb9c7113f323e2262a046"
     },
     "assets/fonts/chango-latin-400-normal.woff2": {
       "hash": "a8cdfa1845d8183863b5e0ce242596e40c13a9237fd0a592aef3b1a3c027a28c",
@@ -133,12 +121,12 @@
       "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
     },
     "assets/js/scenes.js": {
-      "hash": "c0cc06c5fc17ee7ed90ef9c98ef3b57f7ea59ac8d962858b2aa41f083147c312",
-      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/c0/c0cc06c5fc17ee7ed90ef9c98ef3b57f7ea59ac8d962858b2aa41f083147c312"
+      "hash": "70d2b21fa4814977eeb0bac3c83eb4ae7ae725a633fe1b5ec09f89dc9ee5a557",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/70/70d2b21fa4814977eeb0bac3c83eb4ae7ae725a633fe1b5ec09f89dc9ee5a557"
     },
     "assets/reel.css": {
-      "hash": "2d666d27dec418784983fcf89868a2a518db9776ca011c22890b2730c0c5a299",
-      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/2d/2d666d27dec418784983fcf89868a2a518db9776ca011c22890b2730c0c5a299"
+      "hash": "e96aa1fea0ebe9f40e1160ff1d045fbace262f527434b5e1a0bec229b8178192",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e9/e96aa1fea0ebe9f40e1160ff1d045fbace262f527434b5e1a0bec229b8178192"
     },
     "index.html": {
       "hash": "b27aba9801d66239200767fbecdc83a72ed93d06b1369d8841c7f2f02a242069",
@@ -153,7 +141,39 @@
       "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/60/60fa4b927eda995a46e102838816b1c0cd895cf9af1c26c1b1db302fa7ac2690"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "6ab3e4bb-2b93-4af0-9f54-1d7e01d28097": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798816674869,
+      "endedAt": 1798816675050,
+      "files": {
+        "assets/fonts/baloo-tamma-2-kannada-800-normal.woff2": {
+          "before": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/04/04e66ba4d30e0b03c0b9841296b22f04f80a14c9153835b05c8cbbf205923100",
+          "after": null
+        },
+        "assets/fonts/baloo-tamma-2-latin-800-normal.woff2": {
+          "before": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e7/e7eff8abbb9c8686763d109c814fb3463463ee6c6ecbb9c7113f323e2262a046",
+          "after": null
+        },
+        "assets/fonts/LICENSE-baloo-tamma-2.txt": {
+          "before": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/ad/ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+          "after": null
+        },
+        "assets/js/scenes.js": {
+          "before": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/c0/c0cc06c5fc17ee7ed90ef9c98ef3b57f7ea59ac8d962858b2aa41f083147c312",
+          "after": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/70/70d2b21fa4814977eeb0bac3c83eb4ae7ae725a633fe1b5ec09f89dc9ee5a557"
+        },
+        "assets/reel.css": {
+          "before": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/2d/2d666d27dec418784983fcf89868a2a518db9776ca011c22890b2730c0c5a299",
+          "after": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e9/e96aa1fea0ebe9f40e1160ff1d045fbace262f527434b5e1a0bec229b8178192"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -166,12 +186,15 @@
   },
   "renders": {
     "latest": {
-      "id": "1cc883ac-e4bf-4b52-a938-d77877161754",
-      "completedAt": 1798812945346,
-      "output": "/tmp/claude-0/s/945525786945/scratchpad/r3/out.mp4",
+      "id": "33507f25-5539-49c5-a1e3-580ae48c9727",
+      "completedAt": 1798816736709,
+      "output": "/tmp/claude-0/s/945525786945/scratchpad/r3/out2.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "6ab3e4bb-2b93-4af0-9f54-1d7e01d28097"
     },
-    "retainedRevisions": []
-  }
+    "retainedRevisions": [
+      "6ab3e4bb-2b93-4af0-9f54-1d7e01d28097"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }

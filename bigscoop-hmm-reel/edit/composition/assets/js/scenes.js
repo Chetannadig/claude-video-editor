@@ -27,12 +27,11 @@ const H=[
  [290,302,"Hmmm...","Chicle",270,"#FFE45C","#7A2E05","#FFA51F","Corn Dogs"],
  [302,314,"Hmmm...","Playball",260,"#FFF2EC","#7E150C","#FF6A3D","Momos"],
  [314,326,"Hmmm...","Bagel",230,"#FFF0B8","#B14A05","#FF8A1F","Fries"],
- [326,363,"ಹ್ಮ್ಮ್...","Tamma",230,"#fff","#5B1FB8","#B14CFF",""],
 ];
 let lastLab=null;
-const FIT={"Shrikhand": 0.205, "Chango": 0.166, "Pacifico": 0.26, "Lobster": 0.281, "Titan One": 0.22, "Oleo": 0.252, "Ultra": 0.181, "Righteous": 0.265, "Chicle": 0.341, "Playball": 0.287, "Bagel": 0.252, "Tamma": 0.198};
+const FIT={"Shrikhand": 0.205, "Chango": 0.166, "Pacifico": 0.26, "Lobster": 0.281, "Titan One": 0.22, "Oleo": 0.252, "Ultra": 0.181, "Righteous": 0.265, "Chicle": 0.341, "Playball": 0.287, "Bagel": 0.252};
 H.forEach(([a,b,t,font,size,col,edge,glow,label],i)=>{
-  size=(font==="Tamma"?700:800)*FIT[font]; const kn=font==="Tamma", yc=kn?1235:1322; const chars=[...new Intl.Segmenter("kn",{granularity:"grapheme"}).segment(t)].map(s=>s.segment), A=f(a),B=f(b),D=B-A, big=D>1;
+  size=800*FIT[font]; const yc=1322; const chars=[...new Intl.Segmenter("en",{granularity:"grapheme"}).segment(t)].map(s=>s.segment), A=f(a),B=f(b),D=B-A, big=D>1;
   const e=add("hmm",chars.map(c=>`<span>${c}</span>`).join(""),{top:(yc-size*.575)+"px",width:"1030px",fontFamily:`"${font}"`,fontSize:size+"px",color:col,WebkitTextStroke:`14px ${edge}`,paintOrder:"stroke fill",filter:`drop-shadow(0 0 20px ${glow}) drop-shadow(0 7px 8px rgba(0,0,0,.30))`});
   on(e,A,B); tl.fromTo(e,{scale:big?1.3:1.22,rotation:i%2?-4:4},{scale:1,rotation:i%2?1.5:-1.5,duration:.2,ease:"back.out(1.8)"},A).to(e,{scale:big?1.06:1.03,rotation:0,duration:D-.2,ease:"none"},A+.2);
   /* the letters hum: a wave runs through them */

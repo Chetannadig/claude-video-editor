@@ -7,7 +7,7 @@
 - **The joke is ours.** The hook is a chat: "Where are we eating?" and the dry reply "Hmm..". The food then answers it.
 - **Real footage first.** The boba line-up, the blue fizz pour and the server are the cafe's own clips, sharpened and colour graded.
 - **Added what the reference lacks:** dish names, the place, and a reason to share ("Send this to your Hmm.. friend"). Shares to friends are the action this idea suits best.
-- **Kannada "Hmm"** on the last shot, for Shivamogga and Davangere viewers.
+- **No caption on the last shot.** It had "Hmm" in Kannada; the cafe said it was wrong and asked for it to be removed.
 - **Logo in every frame** on a white card. It is the supplied file, never redrawn or recoloured.
 - **Logo on the food too:** printed on the cups and the ramen bowl, on a pick in the burger and sandwich, and on the pizza board.
 - **Movement in the generated shots:** the cheese stretches, the noodles lift, the sandwich pulls apart and the burger settles. Each is cut into two layers so the camera can move past it.
@@ -42,5 +42,4 @@ The audio is taken from the reference reel by another creator, as requested, tur
 
 ## Please confirm
 - **Instagram handle:** one poster says `@bigscooopcafe.shivamogga`, the other `@bigscoopcafe.shivamogga`.
-- **Kannada text** on the server shot: ask a Kannada reader to check it.
 - **People on camera:** make sure the staff shown are happy to appear.
