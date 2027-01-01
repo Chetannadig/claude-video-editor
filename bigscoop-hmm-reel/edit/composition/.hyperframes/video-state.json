@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "historyId": "06c309d1-71b8-4f0f-83c2-a4ca3235cd67",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/LICENSE-bagel-fat-one.txt": {
+      "hash": "3c0c7ba68ec39dba0f2e811cbca3d420c167ef9001c5931ed8e870b53ba5b744",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/3c/3c0c7ba68ec39dba0f2e811cbca3d420c167ef9001c5931ed8e870b53ba5b744"
+    },
+    "assets/fonts/LICENSE-baloo-tamma-2.txt": {
+      "hash": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/ad/ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860"
+    },
+    "assets/fonts/LICENSE-chango.txt": {
+      "hash": "e98ce988fba1c138f4e7c0c5120809706ab1b24a3c29638ca83ab2ff082e08db",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e9/e98ce988fba1c138f4e7c0c5120809706ab1b24a3c29638ca83ab2ff082e08db"
+    },
+    "assets/fonts/LICENSE-chicle.txt": {
+      "hash": "f27cbf1055db7b9dd80bce5cd12b462f2d9ed7313d84dd8bfef1ddd2b61bdfc5",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/f2/f27cbf1055db7b9dd80bce5cd12b462f2d9ed7313d84dd8bfef1ddd2b61bdfc5"
+    },
+    "assets/fonts/LICENSE-lobster.txt": {
+      "hash": "88aece7d90f2bb7049719f11619a560af22af3451af141f12aa4f46bb157a99b",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/88/88aece7d90f2bb7049719f11619a560af22af3451af141f12aa4f46bb157a99b"
+    },
+    "assets/fonts/LICENSE-oleo-script-swash-caps.txt": {
+      "hash": "8fbe530adcbe30c658393c3f2b5a4785d6765afcefdfe47f594730131f3a0abd",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/8f/8fbe530adcbe30c658393c3f2b5a4785d6765afcefdfe47f594730131f3a0abd"
+    },
+    "assets/fonts/LICENSE-pacifico.txt": {
+      "hash": "a47e5daeda73568969395c656823102678f2eefb0d7d7ecb47aac4cc17e42204",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/a4/a47e5daeda73568969395c656823102678f2eefb0d7d7ecb47aac4cc17e42204"
+    },
+    "assets/fonts/LICENSE-playball.txt": {
+      "hash": "87e8a7b27d7f6f5303e4cd8058f1604c88654163bfd6e8e2df4fa4e56d6b9165",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/87/87e8a7b27d7f6f5303e4cd8058f1604c88654163bfd6e8e2df4fa4e56d6b9165"
+    },
+    "assets/fonts/LICENSE-righteous.txt": {
+      "hash": "1c5bc055869d5e9151ec7774082727db720ec4293c65be67f91a4bdcaeb02998",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/1c/1c5bc055869d5e9151ec7774082727db720ec4293c65be67f91a4bdcaeb02998"
+    },
+    "assets/fonts/LICENSE-shrikhand.txt": {
+      "hash": "72b3c4c159b5c5c88a6db41ee8c1c0f4ac9be1b5b6e8174dccc48b0877a4e059",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/72/72b3c4c159b5c5c88a6db41ee8c1c0f4ac9be1b5b6e8174dccc48b0877a4e059"
+    },
+    "assets/fonts/LICENSE-titan-one.txt": {
+      "hash": "61be7c29f4835e2be7243db12213d75d53ff028f29f4b493212a1688b1d3a1ba",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/61/61be7c29f4835e2be7243db12213d75d53ff028f29f4b493212a1688b1d3a1ba"
+    },
+    "assets/fonts/LICENSE-ultra.txt": {
+      "hash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/cf/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "assets/fonts/Poppins-OFL.txt": {
+      "hash": "5c4a92c8f8ce0ab211f4c72889d82383c9644546115d9ba39a4f2d5b8f37014b",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/5c/5c4a92c8f8ce0ab211f4c72889d82383c9644546115d9ba39a4f2d5b8f37014b"
+    },
+    "assets/fonts/bagel-fat-one-latin-400-normal.woff2": {
+      "hash": "b5f233f2c9b37f994d98eb072c9258283f7d24d667dd5dc30945e4b6880767eb",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/b5/b5f233f2c9b37f994d98eb072c9258283f7d24d667dd5dc30945e4b6880767eb"
+    },
+    "assets/fonts/baloo-tamma-2-kannada-800-normal.woff2": {
+      "hash": "04e66ba4d30e0b03c0b9841296b22f04f80a14c9153835b05c8cbbf205923100",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/04/04e66ba4d30e0b03c0b9841296b22f04f80a14c9153835b05c8cbbf205923100"
+    },
+    "assets/fonts/baloo-tamma-2-latin-800-normal.woff2": {
+      "hash": "e7eff8abbb9c8686763d109c814fb3463463ee6c6ecbb9c7113f323e2262a046",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/e7/e7eff8abbb9c8686763d109c814fb3463463ee6c6ecbb9c7113f323e2262a046"
+    },
+    "assets/fonts/chango-latin-400-normal.woff2": {
+      "hash": "a8cdfa1845d8183863b5e0ce242596e40c13a9237fd0a592aef3b1a3c027a28c",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/a8/a8cdfa1845d8183863b5e0ce242596e40c13a9237fd0a592aef3b1a3c027a28c"
+    },
+    "assets/fonts/chicle-latin-400-normal.woff2": {
+      "hash": "00d4efce136b58774f9a0b93ef4ca4b9bd35f52a2898711ad0f3d87ffc9b0d93",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/00/00d4efce136b58774f9a0b93ef4ca4b9bd35f52a2898711ad0f3d87ffc9b0d93"
+    },
+    "assets/fonts/lobster-latin-400-normal.woff2": {
+      "hash": "19231268dd674b2b92a61bc3102f48c54148703ac6b21bef4895abd331a7223e",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/19/19231268dd674b2b92a61bc3102f48c54148703ac6b21bef4895abd331a7223e"
+    },
+    "assets/fonts/oleo-script-swash-caps-latin-700-normal.woff2": {
+      "hash": "bc24e1d53850e0b08183c069fc01c3261312ffa54939a1aae8048155d1e14db7",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/bc/bc24e1d53850e0b08183c069fc01c3261312ffa54939a1aae8048155d1e14db7"
+    },
+    "assets/fonts/pacifico-latin-400-normal.woff2": {
+      "hash": "6cf14f0b2b9c7d610223883ad0cd50c863c49874b1a3f08c349ad4b291905655",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/6c/6cf14f0b2b9c7d610223883ad0cd50c863c49874b1a3f08c349ad4b291905655"
+    },
+    "assets/fonts/playball-latin-400-normal.woff2": {
+      "hash": "4a5eff7f552954ea822af50a8738b056cc5fda06a2c96de0ace11dee545a854d",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/4a/4a5eff7f552954ea822af50a8738b056cc5fda06a2c96de0ace11dee545a854d"
+    },
+    "assets/fonts/poppins-latin-500-normal.woff2": {
+      "hash": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/cd/cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+    },
+    "assets/fonts/poppins-latin-600-normal.woff2": {
+      "hash": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/f4/f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+    },
+    "assets/fonts/poppins-latin-700-normal.woff2": {
+      "hash": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/93/9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526"
+    },
+    "assets/fonts/poppins-latin-800-normal.woff2": {
+      "hash": "60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/60/60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2"
+    },
+    "assets/fonts/righteous-latin-400-normal.woff2": {
+      "hash": "7a146cf28d6e6f814f34620d449172644d616713c3fa791e541d09d08199e885",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/7a/7a146cf28d6e6f814f34620d449172644d616713c3fa791e541d09d08199e885"
+    },
+    "assets/fonts/shrikhand-latin-400-normal.woff2": {
+      "hash": "15d2c24c3b82093dfe2175b24d7bc5508ab150c3a26dd369a34dd6ada73eaee0",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/15/15d2c24c3b82093dfe2175b24d7bc5508ab150c3a26dd369a34dd6ada73eaee0"
+    },
+    "assets/fonts/titan-one-latin-400-normal.woff2": {
+      "hash": "0538e1ed9bd73e7800193e1d5582ecd288d7d1dbef79f8170ff00bb7b1236cd1",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/05/0538e1ed9bd73e7800193e1d5582ecd288d7d1dbef79f8170ff00bb7b1236cd1"
+    },
+    "assets/fonts/ultra-latin-400-normal.woff2": {
+      "hash": "8f960026b744a081986c73d9d996df741f629aabbf69eec9410ecdd18137ae4b",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/8f/8f960026b744a081986c73d9d996df741f629aabbf69eec9410ecdd18137ae4b"
+    },
+    "assets/img/logo.webp": {
+      "hash": "d6cb2fa0e64864e42de17b0596cdeec9f55701150f58aaac477f8565efe4dae5",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/d6/d6cb2fa0e64864e42de17b0596cdeec9f55701150f58aaac477f8565efe4dae5"
+    },
+    "assets/js/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "assets/js/scenes.js": {
+      "hash": "c0cc06c5fc17ee7ed90ef9c98ef3b57f7ea59ac8d962858b2aa41f083147c312",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/c0/c0cc06c5fc17ee7ed90ef9c98ef3b57f7ea59ac8d962858b2aa41f083147c312"
+    },
+    "assets/reel.css": {
+      "hash": "2d666d27dec418784983fcf89868a2a518db9776ca011c22890b2730c0c5a299",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/2d/2d666d27dec418784983fcf89868a2a518db9776ca011c22890b2730c0c5a299"
+    },
+    "index.html": {
+      "hash": "b27aba9801d66239200767fbecdc83a72ed93d06b1369d8841c7f2f02a242069",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/b2/b27aba9801d66239200767fbecdc83a72ed93d06b1369d8841c7f2f02a242069"
+    },
+    "assets/audio/mix.wav": {
+      "hash": "1d94baa43bdbae6ac83e327d4d911c8223ef12d916f7d108c0cb4c5243cf986c",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/1d/1d94baa43bdbae6ac83e327d4d911c8223ef12d916f7d108c0cb4c5243cf986c"
+    },
+    "assets/video/base.mp4": {
+      "hash": "60fa4b927eda995a46e102838816b1c0cd895cf9af1c26c1b1db302fa7ac2690",
+      "content": "/root/.cache/hyperframes/history/06c309d1-71b8-4f0f-83c2-a4ca3235cd67/blobs/60/60fa4b927eda995a46e102838816b1c0cd895cf9af1c26c1b1db302fa7ac2690"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "1cc883ac-e4bf-4b52-a938-d77877161754",
+      "completedAt": 1798812945346,
+      "output": "/tmp/claude-0/s/945525786945/scratchpad/r3/out.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

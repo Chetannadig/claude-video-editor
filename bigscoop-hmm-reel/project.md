@@ -9,6 +9,8 @@
 - **Added what the reference lacks:** dish names, the place, and a reason to share ("Send this to your Hmm.. friend"). Shares to friends are the action this idea suits best.
 - **Kannada "Hmm"** on the last shot, for Shivamogga and Davangere viewers.
 - **Logo in every frame** on a white card. It is the supplied file, never redrawn or recoloured.
+- **Logo on the food too:** printed on the cups and the ramen bowl, on a pick in the burger and sandwich, and on the pizza board.
+- **Movement in the generated shots:** the cheese stretches, the noodles lift, the sandwich pulls apart and the burger settles. Each is cut into two layers so the camera can move past it.
 - **Names** come from the menu. Sandwiches are on the cafe website. No prices, offers or ratings.
 - Key text stays clear of Instagram's buttons and caption.
 - **No handle on the end card.** The cafe's two posters spell it differently (see below).
@@ -31,6 +33,12 @@ The audio is taken from the reference reel by another creator, as requested, tur
 | `edit/composition/assets/js/scenes.js` | All timings |
 | `edit/composition/assets/video/base.mp4` | The picture track underneath |
 | `edit/final.mp4` | Finished reel |
+
+## Checked on the finished file
+- 486 frames, 16.2 s, no black or frozen frames.
+- Logo found in all 486 frames.
+- Audio matches the reference exactly, with no delay. Loudness -14.5 LUFS, peak -1.2 dBFS.
+- Dishes change at 3.43, 4.73, 5.97, 7.17, 8.43, 9.67 and 10.87 s, on the seven hums. The logo lands at 12.6 s.
 
 ## Please confirm
 - **Instagram handle:** one poster says `@bigscooopcafe.shivamogga`, the other `@bigscoopcafe.shivamogga`.
