@@ -1,0 +1,35 @@
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Chango";src:url(fonts/chango-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Lobster";src:url(fonts/lobster-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Titan One";src:url(fonts/titan-one-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Oleo";src:url(fonts/oleo-script-swash-caps-latin-700-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Ultra";src:url(fonts/ultra-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Righteous";src:url(fonts/righteous-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Chicle";src:url(fonts/chicle-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Playball";src:url(fonts/playball-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Bagel";src:url(fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Tamma";src:url(fonts/baloo-tamma-2-kannada-800-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Poppins";font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Poppins";font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Poppins";font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Poppins";font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2) format("woff2");font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#15121c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Poppins",sans-serif}
+#base{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#ui{position:absolute;inset:0;z-index:5}
+#ui>*{position:absolute}
+/* the supplied logo on a white card, on screen in every frame */
+#tag{position:absolute;z-index:9;left:390px;top:196px;width:300px;height:122px;background:#fff;border-radius:30px;box-shadow:0 8px 30px rgba(20,8,50,.28);display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+#tag img{width:262px;height:92px;display:block}
+.say{left:0;width:1080px;text-align:center;white-space:nowrap;color:#fff;font-family:"Lobster";font-size:196px;line-height:1.1;text-shadow:0 4px 26px rgba(0,0,0,.55)}
+.bub{font-weight:600;border-radius:46px;padding:26px 44px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.bub.out{background:#5B2CC9;color:#fff;border-bottom-right-radius:12px}
+.bub.in{background:#ECECF0;color:#2b2b33;border-bottom-left-radius:12px}
+/* wrapper moves, letters wave inside it */
+.hmm{left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1.15;transform-origin:50% 60%}
+.hmm span{display:inline-block;will-change:transform}
+.lab{left:0;width:1080px;text-align:center}
+.lab b{display:inline-block;font-weight:700;font-size:50px;line-height:1;color:#fff;background:rgba(24,10,54,.80);padding:20px 36px 19px;border-radius:60px;letter-spacing:.2px}
+.end{left:0;width:1080px;text-align:center;color:#fff;white-space:nowrap}
