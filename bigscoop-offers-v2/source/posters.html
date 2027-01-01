@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8><title>BigScoop offers</title>
+<style>
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2);unicode-range:U+20B9}
+:root{--ink:#2a1a57;--soft:#63568a}
+*{box-sizing:border-box;margin:0}body{background:#999;font-family:Bri;font-weight:600;color:var(--ink)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:30px}
+.l,.c,.f{position:absolute}.l{line-height:1.14}
+.n{font-family:Shrik;font-weight:400;line-height:1;white-space:nowrap}.p{font-weight:800;line-height:.9;letter-spacing:-.045em;white-space:nowrap}
+.c{border-radius:50%}.b{position:absolute;border-radius:36px}
+.f{filter:drop-shadow(0 9px 9px #2a1a5733)}
+.cta{position:absolute;background:var(--ink);color:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:22px;font-weight:600}
+</style><body><script>
+// The ₹399 name can be swapped: posters.html?hm=Happy%20Combo
+const HM=new URLSearchParams(location.search).get('hm')||'Happy Meal';
+const I=n=>`img/${n}.webp`;
+const V='#fbecc4',B='#f9dfe6',M='#dcecf3',G='#e4eed0',L='#e9e2f5',W='#fffdfb';
+// food: centre x, base y, height
+const F=(n,cx,by,h,rot=0,z=2)=>`<img class=f src=${I(n)} style="height:${h}px;left:${cx}px;top:${by-h}px;transform:translateX(-50%) rotate(${rot}deg);z-index:${z}">`;
+const C=(cx,cy,d,c=W)=>`<div class=c style="left:${cx-d/2}px;top:${cy-d/2}px;width:${d}px;height:${d}px;background:${c}"></div>`;
+const X=(x,y,fs,h,st='',k='')=>`<div class="l ${k}" style="left:${x}px;top:${y}px;font-size:${fs}px;${st}">${h}</div>`;
+const N=(x,y,fs,h)=>X(x,y,fs,h,'line-height:1','n'), P=(x,y,fs,v)=>X(x,y,fs,'₹'+v,'line-height:.9','p');
+const mid=(cx,y,w,fs,h)=>X(cx-w/2,y,fs,h,`width:${w}px;text-align:center`);
+const box=(x,y,w,h,c)=>`<div class=b style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c}"></div>`;
+const logo=(x,y,w)=>`<img src=${I('logo')} style="position:absolute;left:${x}px;top:${y}px;width:${w}px">`;
+const arrow='<svg width=62 height=30 viewBox="0 0 64 30" fill=none stroke=currentColor stroke-width=5 stroke-linecap=round stroke-linejoin=round><path d="M3 15H59M47 4L59 15L47 26"/></svg>';
+const save='<svg width=30 height=40 viewBox="0 0 30 40" fill=none stroke=currentColor stroke-width=5 stroke-linejoin=round><path d="M4 4H26V35L15 25L4 35Z"/></svg>';
+const cta=(h,y=1212,fs=42)=>`<div class=cta style="left:60px;right:60px;top:${y}px;height:88px;font-size:${fs}px">${h}</div>`;
+const plus=(x,y,s=52)=>`<svg style="position:absolute;left:${x-s/2}px;top:${y-s/2}px;z-index:5" width=${s} height=${s} viewBox="0 0 52 52"><circle cx=26 cy=26 r=26 fill="#2a1a57"/><path d="M26 15V37M15 26H37" stroke="#fff" stroke-width=5 stroke-linecap=round /></svg>`;
+const s=(bg,h)=>document.body.insertAdjacentHTML('beforeend',`<div class=s style="background:${bg}">${h}</div>`);
+const head=(q,n,p,sub)=>logo(740,54,280)+X(60,66,46,q,'color:var(--soft);font-weight:500')+N(56,176,112,n)+P(54,316,190,p)+X(510,352,46,sub);
+const pizza=(x,y,k)=>F('f4',x,y-10*k,105*k)+F('f5a',x-46*k,y+5*k,108*k,-3,3)+F('f1',x+48*k,y+5*k,86*k,0,3);
+const SV=save+'Save this for your next visit';
+
+// 1 cover
+s(L,logo(390,60,300)+X(60,222,150,'How hungry<br>are you?','width:960px;text-align:center;font-weight:800;line-height:.95;letter-spacing:-.04em')+
+ mid(540,536,960,50,'There’s a treat for that, from ₹79')+
+ C(540,900,560,W)+F('mosambi',118,1090,350,-5)+F('d1',300,1115,455,-3)+F('f4',560,1030,390)+F('f5a',480,1135,330,-2,4)+F('f1',690,1140,275,0,5)+F('f9',925,1130,330,3,3)+
+ cta('Swipe to find yours '+arrow,1202,46));
+
+const rows=(a,y0,st,d)=>a.map(([f,h],i)=>{const y=y0+i*st;return C(170,y,d)+f(170,y)+X(330,y-90,50,h,'height:180px;width:700px;display:flex;flex-direction:column;justify-content:center')+(i?plus(170,y-st/2,48):'')}).join('');
+const sh=k=>(x,y)=>F('d1',x-42*k,y+62*k,128*k,-5)+F('d6',x+42*k,y+62*k,128*k,5)+F('d7',x,y+70*k,138*k,0,3);
+// 2 ₹499
+s(V,head('Want it all?','Treat Treasure',499,'4 items,<br>about ₹125 each')+rows([
+ [sh(1),'<span>Milk boba, popping boba<br>or milkshake</span>'],
+ [(x,y)=>F('fries',x-26,y+54,100,-4)+F('rings',x+34,y+62,62,0,3),'<span>Any 1 fry item</span>'],
+ [(x,y)=>pizza(x,y+58,1),'<span>Pizza, burger or ramen</span>'],
+ [(x,y)=>F('f9',x-26,y+60,122,-3)+F('brownie',x+38,y+64,70,0,3),'<span>Ice cream scoop or brownie</span>']],602,166,146)+cta(SV,1228));
+// 3 ₹399
+s(B,head('Properly hungry?',HM,399,'3 items,<br>₹133 each')+rows([
+ [(x,y)=>F('d7',x-46,y+82,178,-4)+F('f9',x+46,y+82,128,3,3),'<span>Milkshake or sundae</span>'],
+ [(x,y)=>F('fries',x,y+78,160),'<span>French fries,<br>salted or peri peri</span>'],
+ [(x,y)=>pizza(x,y+74,1.3),'<span>Pizza, burger or ramen</span>']],640,216,190)+cta(SV,1228));
+// 4 ₹299
+s(M,head('Just a little hungry?','Quick Treat',299,'1 hot drink,<br>1 crispy snack')+C(285,790,420)+C(795,790,420)+
+ F('hotchoc',250,800,235,-3)+F('d8',325,965,235,3,3)+F('shots',755,830,245)+F('rings',835,955,172,0,3)+plus(540,790,76)+
+ mid(285,1030,480,46,'Hot chocolate<br>or coffee')+mid(795,1030,480,46,'Onion rings or<br>potato cheese shots')+cta(SV,1228));
+// 5 ₹199
+s(L,head('Brought someone?','Dual Deal',199,'2 drinks,<br>about ₹100 each')+C(285,830,420)+C(795,830,420)+
+ F('d1',285,1055,520,-3)+F('d6',795,1055,520,3)+plus(540,830,76)+mid(285,1092,480,54,'1 milk boba')+mid(795,1092,480,54,'1 fizz')+cta(SV,1228));
+// 6 ₹79
+s(G,head('Only thirsty?','Solo Sips',79,'1 drink,<br>your pick')+[[155,'mosambi','Cool<br>mosambi'],[412,'litchi','Litchi'],[668,'peach','Peach<br>iced tea'],[925,'lemontea','Lemon<br>iced tea']].map(([x,n,h])=>C(x,830,236)+F(n,x,1030,420)+mid(x,1064,250,44,h)).join('')+cta(SV,1228));
+
+// 7 all offers
+const card=(x,y,c,q,n,p,body,food,w=474,h=262)=>box(x,y,w,h,c)+X(x+28,y+16,27,q,'color:var(--soft);font-weight:500')+N(x+27,y+46,44,n)+P(x+26,y+182,72,p)+X(x+28,y+94,26,body,'font-weight:500')+food;
+s(W,logo(60,46,250)+X(350,44,76,'How hungry<br>are you?','width:670px;text-align:right;font-weight:800;line-height:.94;letter-spacing:-.035em')+
+ box(54,218,972,386,V)+X(84,242,30,'Want it all?','color:var(--soft);font-weight:500')+N(82,282,66,'Treat Treasure')+P(742,250,124,499)+X(84,356,30,'4 items, about ₹125 each. Pick 1 from each.','font-weight:500')+
+ [[192,sh(.78),'Milk boba, popping<br>boba or milkshake'],[427,(x,y)=>F('fries',x-22,y+42,82,-4)+F('rings',x+28,y+48,50,0,3),'Any 1<br>fry item'],[660,(x,y)=>pizza(x,y+46,.8),'Pizza, burger<br>or ramen'],[892,(x,y)=>F('f9',x-20,y+46,96,-3)+F('brownie',x+32,y+50,54,0,3),'Ice cream scoop<br>or brownie']].map(([x,f,h],i)=>C(x,466,118)+f(x,466)+mid(x,534,250,25,h)+(i?plus(x-117,466,36):'')).join('')+
+ card(54,622,B,'Properly hungry?',HM,399,'Milkshake or sundae + fries<br>+ pizza, burger or ramen',F('d7',292,876,94,-3)+F('fries',362,876,86,0,3)+pizza(450,872,.74))+
+ card(552,622,M,'Just a little hungry?','Quick Treat',299,'Hot chocolate or coffee + onion<br>rings or potato cheese shots',F('hotchoc',818,874,88)+F('shots',914,872,88)+F('rings',962,876,50,0,3))+
+ card(54,902,L,'Brought someone?','Dual Deal',199,'1 milk boba + 1 fizz',F('d1',385,1148,200,-3)+F('d6',468,1148,200,3,3))+
+ card(552,902,G,'Only thirsty?','Solo Sips',79,'Cool mosambi, litchi, peach<br>iced tea or lemon iced tea',F('mosambi',790,1157,94)+F('litchi',854,1157,94)+F('peach',918,1157,94)+F('lemontea',982,1157,94))+
+ cta(save+'Save this for your next visit',1186,42)+X(0,1290,28,'@bigscoopcafe.shivamogga','width:1080px;text-align:center;color:var(--soft)'));
+</script>
