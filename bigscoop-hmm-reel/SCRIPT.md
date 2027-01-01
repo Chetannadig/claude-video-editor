@@ -18,11 +18,11 @@ What it lacks: no dish names, no place, nothing to do next. Ours adds all three.
 |---|---|---|---|
 | 0-3.4 | "When I say Hmm.. it's not Hmm.. it's" | Blurred, colourless cafe. A chat: "Where are we eating?" and the dry reply "Hmm.." | When I say / It's not / It's |
 | 3.4-4.7 | Hum 1 | Your bobas lined up on the counter, camera gliding past | Hmm... Boba |
-| 4.7-5.9 | Hum 2 | Blue fizz being poured, then the brownie shake | Hmm... Popping Boba Fizz / Shakes |
+| 4.7-5.9 | Hum 2 | Blue fizz being poured, berry boba, then the brownie shake | Hmm... Popping Boba Fizz / Shakes |
 | 5.9-7.1 | Hum 3 | Burger, then sandwich | Hmm... Burgers / Sandwiches |
 | 7.1-8.4 | Hum 4 | Pizza slice lifting, cheese stretching | Hmm... Pizza |
 | 8.4-9.6 | Hum 5 | Ramen lifted with chopsticks, steam | Hmm... Korean Ramen |
-| 9.6-10.8 | Hum 6 | Ramen corn dog, then momos (your photos) | Hmm... Corn Dogs / Momos |
+| 9.6-10.8 | Hum 6 | Ramen corn dog, momos, loaded fries (your photos) | Hmm... Corn Dogs / Momos / Fries |
 | 10.8-12.1 | Hum 7 | Your server walks up smiling with a full tray | Hmm... in Kannada |
 | 12.1-12.6 | Silence | The picture goes dark | |
 | 12.6-16.2 | Deep hit | Logo lands. "What's your Hmm?" and the address | Send this to your "Hmm.." friend |
