@@ -1,0 +1,168 @@
+<!doctype html><meta charset=utf-8><title>BigScoop craving reel</title>
+<style>
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2);unicode-range:U+20B9}
+*{box-sizing:border-box;margin:0}html,body{background:#000;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Bri;font-weight:600}
+.sc,.cam,.abs,canvas,.ob,.ob img,.sh{position:absolute}.sc,.cam{inset:0}.sc{overflow:hidden;visibility:hidden}
+.cam{transform-origin:50% 56%}
+.floor{position:absolute;left:-100px;right:-100px;top:960px;bottom:-60px;-webkit-mask-image:linear-gradient(transparent,#000 150px)}
+.ob{width:0;height:0}.fd{position:absolute;left:0;top:0;transform-origin:0 0}.fd img{bottom:0;left:0;transform:translateX(-50%);filter:saturate(1.1) contrast(1.05)}
+.rf{position:absolute;left:0;top:0;opacity:.20;filter:blur(3px);-webkit-mask-image:linear-gradient(#000,transparent 130px)}
+.sh{background:radial-gradient(closest-side,#1a0400cc,#1a04005c 55%,transparent);border-radius:50%}
+.q{position:absolute;left:0;width:1080px;text-align:center;font-weight:600;font-size:60px;letter-spacing:-.01em;z-index:20}
+.n{position:absolute;left:0;width:1080px;text-align:center;font-family:Shrik;font-weight:400;line-height:1;z-index:20;white-space:nowrap}
+.n span{display:inline-block;will-change:transform}
+.p{position:absolute;font-weight:800;letter-spacing:-.045em;line-height:.9;z-index:22;white-space:nowrap;transform-origin:20% 60%}
+.ls{position:absolute;z-index:21;line-height:1.14}.ls div{display:flex;gap:.35em;margin-bottom:.24em}.ls b{font-weight:800;width:.7em}
+.sub{position:absolute;z-index:21;font-size:36px;line-height:1.15}
+.scrim{position:absolute;left:0;right:0;z-index:15}
+#logo{position:absolute;left:400px;top:104px;width:280px;height:118px;border-radius:30px;background:#fff6e6;z-index:60;box-shadow:0 10px 26px #2008003d}
+#logo img{position:absolute;left:18px;top:14px;width:244px}
+#liq{left:0;top:0;width:1080px;height:1920px;z-index:50}
+#gr{position:absolute;inset:0;z-index:70;pointer-events:none;box-shadow:inset 0 0 260px #1a040059}
+.row{position:absolute;left:90px;width:900px;height:112px;border-radius:30px;z-index:20;box-shadow:0 12px 20px #2b0c0026}
+.row .t{position:absolute;left:168px;top:28px;font-family:Shrik;font-weight:400;font-size:56px;line-height:1;white-space:nowrap}.row .r{position:absolute;right:34px;top:24px;font-weight:800;font-size:74px;line-height:.9;letter-spacing:-.045em}
+.row img{position:absolute;bottom:8px;transform:translateX(-50%);filter:drop-shadow(0 5px 5px #20080055)}
+</style><body><div id=st></div><script src=gsap.min.js></script><script>
+const HM=new URLSearchParams(location.search).get('hm')||'Happy Meal', ALT=HM!='Happy Meal';
+const BT=.53, S={hook:0,intro:5*BT,a:12*BT,b:22*BT,c:31*BT,d:39*BT,e:48*BT,f:55*BT,end:66*BT};
+const V={hook:.3,intro:2.85,o499:6.58,o399:11.80,o299:16.58,o199:20.85,o79:25.58,end:29.42};
+const RED='#cf2f1c',CHZ='#ffc23d',MAN='#ffa51f',CHO='#45190f',TAR='#5b2fa0',MIN='#067a68',CRM='#fff2d9';
+const $=document.getElementById('st'), el=(p,c,css={},h='')=>{const e=document.createElement('div');e.className=c;Object.assign(e.style,css);e.innerHTML=h;p.appendChild(e);return e};
+const px=v=>v+'px', loads=[], img=src=>{const i=new Image();i.src=src;loads.push(i.decode().catch(()=>console.log('missing '+src)));return i};
+const seqs={}, seq=(k,n,f)=>seqs[k]??=Array.from({length:n},(_,i)=>img(f(i))), p2=i=>String(i).padStart(2,'0'),p3=i=>String(i).padStart(3,'0');
+const T=gsap.timeline({paused:true}), ticks=[], SFX=[], fx=(t,n,g=1,p=0)=>SFX.push([+t.toFixed(3),n,g,p]);
+let sd=7; const rnd=(a=0,b=1)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647};
+function scene(k,next,wall,floorc){const s=el($,'sc',{background:wall});const cam=el(s,'cam',floorc?{top:'95px',bottom:'-95px'}:{});if(floorc)el(cam,'floor',{background:floorc});s.cam=cam;ticks.push(t=>{s.style.visibility=(t>=S[k]-1e-6&&t<S[next]-1e-6)?'visible':'hidden'});return s}
+const dims={};
+function ob(p,name,cx,y,h,o={}){const r=el(p,'ob',{left:px(cx),top:px(y),zIndex:o.z||5});const sh=el(r,'sh',{width:px(h*(o.sw||.62)),height:px(h*(o.shh||.09)),left:px(-h*(o.sw||.62)/2),top:px(-h*(o.shh||.09)*.62)});
+ const rf=o.rf===0?null:el(r,'rf');if(rf){const i=img(`img/${name}.webp`);i.style.cssText=`height:${h}px;transform:translateX(-50%) scaleY(-1);position:absolute;top:-6px;left:0`;rf.appendChild(i)}
+ const fd=el(r,'fd');const i=img(`img/${name}.webp`);i.style.height=px(h);fd.appendChild(i);r.fd=fd;r.sh=sh;r.rf=rf;r.h=h;if(o.rot)gsap.set(fd,{rotation:o.rot});return r}
+// gravity drop with squash and settle
+function drop(o,t,a={}){const d=a.d||.30,H=a.H||1500;T.set(o,{autoAlpha:0},0).set(o,{autoAlpha:1},t-d);T.fromTo(o.fd,{y:-H,rotation:a.r0||0},{y:0,rotation:a.r||0,duration:d,ease:'power2.in',immediateRender:false},t-d)
+ .to(o.fd,{scaleY:.90,scaleX:1.07,duration:.055,ease:'power1.out'},t).to(o.fd,{scaleY:1.035,scaleX:.98,y:-16,duration:.11,ease:'power2.out'},t+.055).to(o.fd,{scaleY:1,scaleX:1,y:0,duration:.15,ease:'power2.in'},t+.165);
+ T.fromTo(o.sh,{scale:.2,opacity:0},{scale:1,opacity:1,duration:d,ease:'power2.in',immediateRender:false},t-d);if(o.rf)T.fromTo(o.rf,{opacity:0},{opacity:.2,duration:.12,immediateRender:false},t-.06);fx(t,a.s||'thud',a.g||.8,(parseFloat(o.style.left)-540)/900)}
+function slide(o,t,dx,a={}){T.set(o,{autoAlpha:0},0).set(o,{autoAlpha:1},t-.4);T.fromTo(o,{x:dx},{x:0,duration:.5,ease:'power4.out',immediateRender:false},t-.4).fromTo(o.fd,{rotation:dx>0?-16:16},{rotation:a.r||0,duration:.85,ease:'elastic.out(1,.45)',immediateRender:false},t-.28);fx(t-.35,'whoosh',.35,Math.sign(dx)*.6);fx(t-.05,a.s||'clink',.5,Math.sign(dx)*.3)}
+function name(s,txt,y,fs,c,t,ex){const n=el(s,'n',{top:px(y+28),fontSize:px(fs*1.06),color:c},[...txt].map(h=>h==' '?'<span style="width:.26em"></span>':`<span>${h}</span>`).join(''));T.from(n.children,{y:fs*1.1,rotation:9,scale:.5,opacity:0,duration:.42,ease:'back.out(2.1)',stagger:.022},t);fx(t+.08,'pop',.5);return n}
+function ques(s,txt,y,c,t){const q=el(s,'q',{top:px(y+28),color:c},txt);T.from(q,{y:40,opacity:0,duration:.28,ease:'power3.out'},t);return q}
+function price(s,v,x,y,fs,c,t,te){const p=el(s,'p',{left:px(x),top:px(y+96),fontSize:px(fs),color:c},'₹'+v);T.from(p,{scale:.2,opacity:0,rotation:-10,duration:.42,ease:'back.out(2)'},te);fx(te+.05,'pop',.6);T.to(p,{scale:1.13,y:-34,rotation:-5,duration:.16,ease:'power2.out'},t-.24).to(p,{scale:.90,y:0,rotation:0,duration:.08,ease:'power3.in'},t-.08).to(p,{scale:1,duration:.5,ease:'elastic.out(1.2,.4)'},t+.06);T.to(p,{scale:1.05,duration:.18,yoyo:true,repeat:1,ease:'sine.inOut'},t+.75);if(s.cam)T.to(s.cam,{x:'+=9',y:'+=-12',duration:.045,yoyo:true,repeat:3},t);fx(t,'slam',.9);fx(t+.03,'ding',.6);return p}
+function list(s,a,x,y,fs,c,ts){const l=el(s,'ls',{left:px(x),top:px(y+96),fontSize:px(fs),color:c,width:px(975-x)},a.map((t,i)=>`<div><b>${i?'+':''}</b><span>${t}</span></div>`).join(''));[...l.children].forEach((d,i)=>T.from(d,{x:60,opacity:0,duration:.28,ease:'power3.out'},ts[i]));return l}
+function sub(s,txt,x,y,c,t){const l=el(s,'sub',{left:px(x),top:px(y+84),color:c},txt);T.from(l,{opacity:0,y:18,duration:.25},t)}
+// image-sequence canvases
+function cv(p,w,h,css,draw){const c=document.createElement('canvas');c.width=w;c.height=h;Object.assign(c.style,css);p.appendChild(c);const g=c.getContext('2d');g.imageSmoothingQuality='high';ticks.push(t=>{if(p.closest('.sc')?.style.visibility=='hidden')return;g.clearRect(0,0,w,h);draw(g,t,w,h)});return c}
+const put=(g,i,w,h)=>{if(i&&i.naturalWidth>2)g.drawImage(i,0,0,w,h)};
+function steam(p,x,y,w,op=.8,ph=0,z=12){const q=seq('steam',60,i=>`steam/${p2(i)}.webp`);return cv(p,200,360,{left:px(x-w/2),top:px(y-w*1.8),width:px(w),height:px(w*1.8),opacity:op,zIndex:z},(g,t,W,H)=>put(g,q[Math.floor((t*26+ph)%60)],W,H))}
+// tumbling 3D food, loose in the air; depth 0 far .. 1 near
+function tumble(p,kind,x,y,size,o={}){const q=seq(kind,40,i=>`3d/${kind}/${p3(i)}.png`),ph=rnd(0,40),sp=(o.sp||18)*(rnd()>.5?1:-1);return cv(p,400,400,{left:px(x-size/2),top:px(y-size/2),width:px(size),height:px(size),filter:`brightness(1.32) saturate(1.18) ${o.b?`blur(${o.b}px)`:'drop-shadow(0 14px 12px #20080038)'}`,zIndex:o.z||4},(g,t,W,H)=>put(g,q[((Math.floor(t*sp+ph)%40)+40)%40],W,H))}
+function bit(p,n,x,y,size,o={}){const d=el(p,'abs',{left:px(x),top:px(y),width:0,height:0,zIndex:o.z||4,filter:o.b?`blur(${o.b}px)`:'none'});const i=img(`img/${n}.webp`);i.style.cssText=`height:${size}px;position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px #20080040)`;d.appendChild(i);return d}
+const drift=(e,t0,t1,dy,rot=0)=>T.fromTo(e,{y:0,rotation:0},{y:dy,rotation:rot,duration:t1-t0,ease:'none',immediateRender:false},t0);
+const glow=(c,l,y=42)=>`radial-gradient(circle at 50% ${y}%,${l} 0,${c} 52%)`, fl=(l,c,d)=>`radial-gradient(ellipse 62% 46% at 50% 16%,${l},${c} 62%,${d})`;
+const push=(s,a,b,z=1.07)=>T.fromTo(s.cam,{scale:1},{scale:z,duration:S[b]-S[a],ease:'sine.inOut'},S[a]);
+
+// liquid wipes
+const wipes=[['cheese','intro'],['tomato','a'],['mango','b'],['choc','c'],['taro','d'],['mint','e'],['cream','f']];
+{const c=document.createElement('canvas');c.id='liq';c.width=540;c.height=960;$.appendChild(c);const g=c.getContext('2d');wipes.forEach(([k,s])=>{seq('l'+k,26,i=>`liq/${k}/${p2(i)}.webp`);fx(S[s]-.42,'whoosh',.9);fx(S[s]-.12,'splat',.9)});
+ticks.push(t=>{g.clearRect(0,0,540,960);for(const [k,s] of wipes){const i=Math.round((t-S[s])*30)+13;if(i>=0&&i<26)put(g,seqs['l'+k][i],540,960)}})}
+
+// ---------- 1 hook: cheese pull
+{const s=scene('hook','intro','#b3261a');const q=seq('pz',80,i=>`seq/pizza/${p3(i)}.jpg`);
+cv(s.cam,1080,1920,{left:0,top:0},(g,t,W,H)=>{const i=q[Math.min(79,Math.floor(t*30))],D=165;if(!(i.naturalWidth>2))return;g.drawImage(i,0,0,1080,3,0,0,W,D+2);g.drawImage(i,0,D,W,H)});T.fromTo(s.cam,{scale:1.02},{scale:1.09,duration:2.7,ease:'sine.in'},0);
+steam(s.cam,430,1160,560,.5,0);steam(s.cam,690,1140,480,.4,25);
+el(s,'scrim',{top:0,height:'760px',background:'linear-gradient(#7d1208cc,#7d120800)'});
+const w=el(s,'q',{top:'212px',color:CHZ,fontSize:'74px',fontWeight:800,letterSpacing:'.02em'},'Warning!');T.fromTo(w,{scale:1.12},{scale:1,duration:.35,ease:'elastic.out(1.3,.4)'},.02).to(w,{x:7,duration:.04,yoyo:true,repeat:7},.34);
+const n=el(s,'n',{top:'302px',fontSize:'136px',color:CRM,lineHeight:.95},'<span>Don’t watch</span><br><span>this hungry</span>');T.fromTo(n.querySelectorAll('span'),{scale:.96,y:14},{scale:1,y:0,duration:.5,ease:'back.out(2)',stagger:.16},.05).to(n,{scale:1.04,duration:2.2,ease:'none'},.5);
+fx(.02,'slam',.7);fx(.25,'sizzle',.8);fx(.5,'stretch',.5)}
+
+// ---------- 2 brand
+{const s=scene('intro','a',glow('#ffb21f','#ffe08a',44));const c=s.cam,t0=S.intro;
+const bits=[['ring',190,640,330,0],['shot',900,560,290,0],['fry',150,1120,330,0],['ring',905,1440,340,2],['shot',190,1480,330,7],['fry',860,900,300,0],['ring',500,1680,300,3],['shot',560,330,150,3]];
+bits.forEach(([k,x,y,z,b],i)=>{const e=tumble(c,k,x,y,z,{b,z:b?14:4});T.fromTo(e,{x:(540-x),y:(860-y),scale:.05},{x:0,y:0,scale:1,duration:.75,ease:'power3.out'},t0+.02+i*.02).to(e,{x:(x-540)*.13,y:(y-860)*.10+30,duration:3.1,ease:'none'},t0+.78)});
+[['g-basil',330,470,150,0,40],['g-straw',800,330,190,0,-30],['g-tomato',70,880,190,3,50],['g-olive',700,1345,110,0,80],['g-cookie',330,1420,180,0,-50],['g-mint',1000,760,180,4,30],['p-dark',130,1290,90,0,0],['p-dark',690,1580,120,2,0],['p-dark',90,400,110,2,0],['g-capsicum',940,1560,200,5,60]].forEach(([n,x,y,z,b,r],i)=>{const e=bit(c,n,x,y,z,{b,z:b>2?14:4});T.fromTo(e,{x:540-x,y:860-y,scale:.05,rotation:-r*3},{x:0,y:0,scale:1,rotation:0,duration:.8,ease:'power3.out'},t0+.04+i*.015).to(e,{x:(x-540)*.1,y:(y-860)*.08+20,rotation:r,duration:3.1,ease:'none'},t0+.84)});
+const pl=el(s,'abs',{left:'170px',top:'640px',width:'740px',height:'310px',borderRadius:'70px',background:'#fffaf0',boxShadow:'0 30px 60px #7a350055',zIndex:20});const li=img('img/logo.webp');li.style.cssText='position:absolute;left:45px;top:36px;width:650px';pl.appendChild(li);
+T.fromTo(pl,{scale:.1,rotation:-10},{scale:1,rotation:0,duration:.75,ease:'elastic.out(1.05,.55)'},t0+.06).to(pl,{scale:1.05,duration:2.8,ease:'none'},t0+.85);fx(t0+.12,'pop',.9);fx(t0+.2,'spark',.6);
+const a=el(s,'n',{top:'1010px',fontSize:'164px',color:'#b3200f'},'5 offers');T.from(a,{scale:.3,opacity:0,duration:.4,ease:'back.out(2.4)'},V.intro+1.18);fx(V.intro+1.2,'pop',.7);
+const b=el(s,'q',{top:'1196px',fontSize:'70px',fontWeight:700,color:CHO},'Which one are you craving?');T.from(b,{y:50,opacity:0,duration:.35,ease:'power3.out'},V.intro+2.05);push(s,'intro','a',1.05)}
+
+// ---------- 3 Treat Treasure
+{const s=scene('a','b',glow(RED,'#f2603a'),fl('#e2472b','#a81f10','#861509'));const c=s.cam,v=V.o499;push(s,'a','b');
+['ring','shot'].forEach((k,i)=>{const e=tumble(c,k,[40,1035][i],[700,620][i],250,{b:7,z:2});drift(e,S.a,S.b,120)});
+[['ring',300,800,400],['shot',735,770,360],['fry',540,970,400],['ring',830,1040,270],['shot',215,1070,250]].forEach(([k,x,y,z],i)=>{const e=tumble(c,k,x,y,z,{z:10});T.fromTo(e,{scale:.1,x:540-x,y:900-y},{scale:1,x:0,y:0,duration:.6,ease:'back.out(1.4)'},S.a-.02+i*.04).to(e,{y:-34,duration:1.0,ease:'sine.inOut'},S.a+.75).to(e,{y:1500,duration:.45,ease:'power2.in'},v+1.56+i*.035)});
+[['g-straw',520,760,190],['g-basil',165,930,130],['g-cookie',640,1180,170],['g-tomato',945,930,170],['g-mint',400,1180,120]].forEach(([k,x,y,z],i)=>{const e=bit(c,k,x,y,z,{z:11});T.fromTo(e,{scale:.1,x:540-x,y:900-y,rotation:-120},{scale:1,x:0,y:0,rotation:0,duration:.6,ease:'back.out(1.4)'},S.a+.02+i*.04).to(e,{y:-40,rotation:50,duration:1.0,ease:'sine.inOut'},S.a+.78).to(e,{y:1500,duration:.45,ease:'power2.in'},v+1.5+i*.04)});
+ques(s,'Want it all?',236,'#ffdf9e',v-.1);name(s,'Treat Treasure',324,108,CRM,v+.55);
+const w=[2.0,2.36,2.68,3.10].map(x=>v+x);
+const o=[ob(c,'d1',178,1075,430,{z:3,sw:.42}),ob(c,'d7',338,1095,435,{z:4,sw:.34}),ob(c,'fries',178,1150,215,{z:8,sw:.8}),ob(c,'f4',580,1070,400,{z:3,sw:.8}),ob(c,'f5a',432,1150,355,{z:7,sw:.56}),ob(c,'f1',655,1155,300,{z:9,sw:.85}),ob(c,'f9',872,1090,345,{z:6,sw:.7}),ob(c,'brownie',868,1165,150,{z:9,sw:1.1})];
+drop(o[0],w[0]-.10);drop(o[1],w[0]+.06,{s:'clink'});drop(o[2],w[1],{s:'crunch',g:.7});drop(o[3],w[2]-.12);drop(o[4],w[2]-.02);drop(o[5],w[2]+.1);drop(o[6],w[3]);drop(o[7],w[3]+.14,{g:.5});
+const st=steam(c,640,925,230,0,10,10);T.to(st,{opacity:.75,duration:.4},w[2]+.3);
+list(s,['Milk boba, popping boba or milkshake','Any 1 fry item','Pizza, burger or ramen','Ice cream scoop or brownie'],466,1222,36.5,CRM,w);
+price(s,499,56,1232,182,CHZ,v+4.1,v+.95);sub(s,'4 items,<br>about ₹125 each',64,1430,CRM,v+4.35)}
+
+// ---------- 4 Happy Meal: burger built in the air
+{const s=scene('b','c',glow(MAN,'#ffe29a'),fl('#ffbe4d','#ee8a10','#cf6f05'));const c=s.cam,v=V.o399+(ALT?-.03:0),q=ALT?.16:0;push(s,'b','c');
+[['g-tomato',70,620,200],['g-olive',1010,760,130],['g-basil',980,520,170]].forEach(([n,x,y,z])=>{const e=bit(c,n,x,y,z,{b:5,z:2});drift(e,S.b,S.c,150,60)});
+ques(s,'Properly hungry?',236,'#6b2a14',v-.02);name(s,HM,318,142,CHO,v+1.0);
+const sk=ob(c,'d7',205,1120,500,{z:5,sw:.34}),fr=ob(c,'fries',872,1140,330,{z:6,sw:.75});slide(sk,v+1.95+q,-700);slide(fr,v+2.42+q,700,{s:'crunch'});
+// layers: [img, offset up from the table, height]
+const B=ob(c,'b4',545,1150,1,{z:8,rf:0,sw:1}),L=[['b4',0,165],['b3',96,212],['b2',205,232],['b1',318,252]];B.fd.remove();gsap.set(B.sh,{width:430,height:60,left:-215,top:-34});
+const tb=[.12,.5,1.02,3.02+q];T.fromTo(B.sh,{opacity:0},{opacity:1,duration:.1},v+tb[0]);
+const G=el(B,'abs',{left:0,top:0,width:0,height:0});L.forEach(([n,up,h],i)=>{const d=el(G,'fd',{zIndex:i});const im=img(`img/${n}.webp`);im.style.height=px(h);im.style.filter='saturate(1.1) contrast(1.05) drop-shadow(0 12px 8px #3a120066)';d.appendChild(im);const t=v+tb[i];
+ T.set(d,{autoAlpha:0},0).set(d,{autoAlpha:1},t-.3).fromTo(d,{y:-1500,rotation:[-20,25,-18,22][i]},{y:-up,rotation:0,duration:.3,ease:'power2.in',immediateRender:false},t-.3);T.to(G,{scaleY:.93,scaleX:1.04,duration:.05},t).to(G,{scaleY:1,scaleX:1,duration:.3,ease:'elastic.out(1.3,.45)'},t+.05);fx(t,i==1?'crunch':'thud',.8)});
+T.to(G,{rotation:-3,duration:.9,ease:'sine.inOut'},v+3.3+q);
+const pz=ob(c,'f4',360,1060,330,{z:3,sw:.8}),rm=ob(c,'f1',790,1085,270,{z:4,sw:.85});drop(pz,v+3.28+q,{g:.5});drop(rm,v+3.42+q,{g:.5});
+list(s,['Milkshake or sundae','French fries,<br>salted or peri peri','Pizza, burger or ramen'],466,1222,41,CHO,[v+1.9+q,v+2.4+q,v+3.05+q]);
+price(s,399,56,1232,182,'#b3200f',v+3.74+q,v+1.3);sub(s,'3 items, ₹133 each',64,1430,CHO,v+4+q)}
+
+// ---------- 5 Quick Treat: hot cups, then the cheese pull
+{const s=scene('c','d',glow('#451a10','#a2552c',44),fl('#7a3a1c','#3a140a','#220a04'));const c=s.cam,v=V.o299,cut=v+2.26;push(s,'c','d',1.06);
+const a=ob(c,'hotchoc',330,1010,400,{z:4,sw:1.25,shh:.14}),b=ob(c,'d8',720,1130,440,{z:6,sw:1.25,shh:.14});slide(a,S.c+.55,-900);slide(b,S.c+.78,900);
+steam(c,310,690,400,.95,0,9);steam(c,690,770,440,1,31,9);
+[['g-bean',120,560,90,4],['g-bean',960,600,120,6],['g-bean',880,1500,130,5],['g-bean',110,1520,110,5]].forEach(([n,x,y,z,bl])=>{const e=bit(c,n,x,y,z,{b:bl,z:12});drift(e,S.c,S.d,110,120)});
+const q=seq('sp',58,i=>`seq/split/${p3(i)}.jpg`);const k=cv(c,1080,1920,{left:0,top:'-60px',zIndex:14,filter:'brightness(1.14) saturate(1.06)'},(g,t,W,H)=>{if(t>=cut)put(g,q[Math.min(57,7+Math.floor((t-cut)*30))],W,H)});T.fromTo(k,{scale:1.12},{scale:1,duration:.35,ease:'power3.out'},cut);fx(cut,'crunch',1.3);fx(cut+.15,'stretch',.7);
+const sc=el(s,'scrim',{top:0,height:'720px',background:'linear-gradient(#260b04e6 30%,#260b0400)',opacity:0});const s2=el(s,'scrim',{bottom:0,height:'860px',background:'linear-gradient(#260b0400,#260b04f0 42%)',opacity:0});T.set([sc,s2],{opacity:1},cut);
+ques(s,'Cold evening?',236,'#ffd28a',v-.02);name(s,'Quick Treat',318,140,CRM,v+.9);
+list(s,['Hot chocolate<br>or coffee','Onion rings or<br>potato cheese shots'],466,1222,46,CRM,[v+1.75,cut]);price(s,299,56,1232,182,CHZ,v+3.2,v+1.2)}
+
+// ---------- 6 Dual Deal
+{const s=scene('d','e',glow('#5b2fa0','#a377ea'),fl('#8f62d6','#4b2390','#33156a'));const c=s.cam,v=V.o199;push(s,'d','e');
+[['p-dark',90,640,120,4],['p-dark',1000,540,150,6],['g-straw',985,860,190,4],['p-red',70,930,90,3],['p-dark',560,560,70,2]].forEach(([n,x,y,z,bl],i)=>{const e=bit(c,n,x,y,z,{b:bl,z:3});drift(e,S.d,S.e,[140,-90,110,-120,90][i],70)});
+ques(s,'Got a friend?',236,'#ffd3de',v-.05);name(s,'Dual Deal',318,160,CRM,v+.74);
+const a=ob(c,'d1',325,1140,660,{z:6,sw:.42,shh:.07}),b=ob(c,'d6',755,1140,660,{z:6,sw:.40,shh:.07});slide(a,v+.35,-900);slide(b,v+.55,900);
+// cheers: cups tap together
+T.to(a,{x:78,duration:.16,ease:'power2.in'},v+1.28).to(a.fd,{rotation:6,duration:.16,ease:'power2.in'},v+1.28).to(a,{x:0,duration:.5,ease:'back.out(1.6)'},v+1.46).to(a.fd,{rotation:0,duration:.7,ease:'elastic.out(1,.4)'},v+1.46);
+T.to(b,{x:-78,duration:.16,ease:'power2.in'},v+1.28).to(b.fd,{rotation:-6,duration:.16,ease:'power2.in'},v+1.28).to(b,{x:0,duration:.5,ease:'back.out(1.6)'},v+1.46).to(b.fd,{rotation:0,duration:.7,ease:'elastic.out(1,.4)'},v+1.46);fx(v+1.44,'clink',1.2);
+// pearls and berries jump out of the cups with real ballistics
+{const P=Array.from({length:26},(_,i)=>({r:i%2,x0:i%2?755+rnd(-80,80):325+rnd(-90,90),vx:rnd(-330,330),vy:rnd(-1250,-640),s:rnd(26,54),rt:rnd(0,.08)}));const im=[img('img/p-dark.webp'),img('img/p-red.webp')],t1=v+1.44;
+cv(c,1080,1920,{left:0,top:0,zIndex:9},(g,t)=>{for(const p of P){let u=t-t1-p.rt;if(u<0)continue;let y=520+p.vy*u+1500*u*u,x=p.x0+p.vx*u;const G=1140+p.s*.6;if(y>G){const tb=(-p.vy+Math.sqrt(p.vy*p.vy+6000*(G-520)))/3000,w=u-tb,vb=(p.vy+3000*tb)*.38,tb2=2*vb/3000;y=w<tb2?G-vb*w+1500*w*w:G;x=p.x0+p.vx*(tb+Math.min(w,.9)*.6)}
+ if(y>=G-60){g.fillStyle=`rgba(20,0,40,${.35*(1-(G-y)/60)})`;g.beginPath();g.ellipse(x,G+p.s*.42,p.s*.5,p.s*.14,0,0,7);g.fill()}g.drawImage(im[p.r],x-p.s/2,y-p.s/2,p.s,p.s)}})}
+// live bubbles inside the fizz
+{const Bb=Array.from({length:46},()=>({x:rnd(-.8,.8),s:rnd(3,9),v:rnd(.22,.5),p:rnd()}));const k=cv(b.fd,360,660,{left:'-180px',top:'-660px',zIndex:3},(g,t)=>{for(const q of Bb){const u=(t*q.v+q.p)%1,y=625-u*470;if(y>290&&y<425)continue;const hw=100+u*36;g.strokeStyle=`rgba(255,225,232,${.75*Math.sin(Math.PI*u)})`;g.lineWidth=1.6;g.beginPath();g.arc(180+q.x*hw+4*Math.sin(t*6+q.p*40),y,q.s,0,7);g.stroke();g.fillStyle=`rgba(255,255,255,${.25*Math.sin(Math.PI*u)})`;g.fill()}})}
+const pls=el(s,'abs',{left:'490px',top:'760px',width:'100px',height:'100px',borderRadius:'50%',background:CHZ,zIndex:12,boxShadow:'0 10px 20px #1c064055'},`<svg width=100 height=100 viewBox="0 0 52 52"><path d="M26 14V38M14 26H38" stroke="${CHO}" stroke-width=6 stroke-linecap=round /></svg>`);T.from(pls,{scale:0,rotation:-180,duration:.5,ease:'back.out(2)'},v+2.0);fx(v+2.05,'pop',.7);fx(v+2.6,'fizz',.8);
+list(s,['1 milk boba','1 fizz'],520,1226,66,CRM,[v+1.6,v+2.6]);price(s,199,56,1232,182,CHZ,v+3.42,v+1.02);sub(s,'2 drinks, about ₹100 each',64,1430,CRM,v+3.7)}
+
+// ---------- 7 Solo Sips
+{const s=scene('e','f',glow('#067a68','#35c9a8'),fl('#25a98d','#04604f','#024236'));const c=s.cam,v=V.o79;push(s,'e','f');
+ques(s,'Only thirsty?',236,'#c9f5e4',v-.05);name(s,'Solo Sips',318,164,CRM,v+.88);
+[['g-mint',90,640,190,4,-90],['g-lime',1000,600,170,5,120],['g-mint',560,560,120,2,80],['g-lime',300,520,110,2,-100],['g-mint',960,1250,230,8,60]].forEach(([n,x,y,z,b,r])=>{const e=bit(c,n,x,y,z,{b,z:b>6?14:3});T.fromTo(e,{y:-900,rotation:-r},{y:0,rotation:0,duration:.9,ease:'power2.out'},S.e).to(e,{y:130,rotation:r,duration:2.9,ease:'none'},S.e+.9)});
+[['mosambi','Cool<br>mosambi'],['litchi','Litchi'],['peach','Peach<br>iced tea'],['lemontea','Lemon<br>iced tea']].forEach(([n,l],i)=>{const x=168+i*248,o=ob(c,n,x,1060,430,{z:5,sw:.42,shh:.08});drop(o,v+.30+i*.17,{s:'ice',g:.9});
+ T.to(o.fd,{y:-46,duration:.16,ease:'power2.out'},v+2.02+i*.09).to(o.fd,{y:0,duration:.2,ease:'power2.in'},v+2.18+i*.09);
+ const t=el(c,'abs',{left:px(x-130),top:'1086px',width:'260px',textAlign:'center',color:CRM,fontSize:'42px',lineHeight:1.1,zIndex:12},l);T.from(t,{opacity:0,y:20,duration:.25},v+.45+i*.17)});
+price(s,79,250,1236,270,CHZ,v+2.75,v+1.15);const u=el(s,'sub',{left:'715px',top:'1410px',color:CRM,fontSize:'44px',lineHeight:1.1},'Any 1<br>drink');T.from(u,{opacity:0,x:30,duration:.25},v+1.4)}
+
+// ---------- 8 recap + visit
+{const s=scene('f','end',`radial-gradient(circle at 50% 30%,#fffaf0,#ffe9c2 70%)`);const v=V.end,c=s.cam;
+const pl=el(s,'abs',{left:'330px',top:'128px',width:'420px',zIndex:20});const li=img('img/logo.webp');li.style.width='420px';pl.appendChild(li);T.from(pl,{scale:.5,opacity:0,duration:.5,ease:'back.out(2)'},S.f+.05);
+const n=el(s,'n',{top:'318px',fontSize:'118px',color:'#b3200f',lineHeight:.98},'<span>What are you</span><br><span>craving?</span>');T.from(n.querySelectorAll('span'),{y:90,opacity:0,rotation:4,duration:.4,ease:'back.out(1.8)',stagger:.14},v);
+[['Treat Treasure',499,RED,CRM,CHZ,[['f9',52,92],['f5a',112,104]]],[HM,399,MAN,CHO,'#b3200f',[['d7',52,112],['fries',112,84]]],['Quick Treat',299,CHO,CRM,CHZ,[['d8',78,92]]],['Dual Deal',199,TAR,CRM,CHZ,[['d1',54,122],['d6',112,122]]],['Solo Sips',79,MIN,CRM,CHZ,[['mosambi',50,116],['peach',112,116]]]].forEach(([a,p,bg,tc,pc,im],i)=>{const r=el(s,'row',{top:px(600+i*136),background:bg},`<div class=t style="color:${tc}">${a}</div><div class=r style="color:${pc}">₹${p}</div>`);im.forEach(([k,x,h])=>{const g=img(`img/${k}.webp`);g.style.left=px(x+4);g.style.height=px(h);r.appendChild(g)});
+ T.from(r,{x:i%2?1100:-1100,rotation:i%2?6:-6,duration:.5,ease:'back.out(1.15)'},v+.18+i*.13);fx(v+.3+i*.13,'pop',.55,i%2?.4:-.4)});
+const k=el(s,'abs',{left:'90px',top:'1310px',width:'900px',height:'236px',borderRadius:'44px',background:'#b3200f',color:CRM,zIndex:21,textAlign:'center',boxShadow:'0 20px 34px #6b120055',overflow:'hidden'},`<div style="font-family:Shrik;font-weight:400;font-size:100px;line-height:1;margin-top:28px">Come in today</div><div style="font-size:46px;margin-top:16px;color:#ffe2a6"><svg width=38 height=46 viewBox="0 0 34 42" style="vertical-align:-7px;margin-right:12px"><path fill=currentColor fill-rule=evenodd d="M17 1A16 16 0 0 0 1 17C1 28 17 41 17 41S33 28 33 17A16 16 0 0 0 17 1ZM17 10.5A6.5 6.500 0 1 1 17 23.500A6.500 6.500 0 1 1 17 10.500Z"/></svg>BigScoop Café, Shivamogga</div>`);
+T.from(k,{scale:.3,opacity:0,duration:.5,ease:'elastic.out(1,.6)'},v+1.22).to(k,{scale:1.035,duration:.32,yoyo:true,repeat:5,ease:'sine.inOut'},v+2.2);fx(v+1.25,'slam',.8);fx(v+1.3,'spark',.8);
+const sh=el(k,'abs',{left:'-260px',top:'-40px',width:'150px',height:'330px',background:'linear-gradient(90deg,#fff0,#ffffff55,#fff0)',transform:'skewX(-20deg)'});T.to(sh,{left:1100,duration:.8,ease:'power2.inOut'},v+2.3);
+const h=el(s,'q',{top:'1572px',fontSize:'44px',color:CHO},'@bigscoopcafe.shivamogga');T.from(h,{opacity:0,y:24,duration:.3},v+2.0);
+[['ring',60,1560,300,6],['shot',1010,1660,340,7],['fry',1020,420,230,5],['ring',40,330,200,4]].forEach(([q,x,y,z,b])=>{const e=tumble(c,q,x,y,z,{b,z:2});drift(e,S.f,S.end,-90)})}
+
+const lg=el($,'',{}, '');lg.id='logo';lg.appendChild(img('img/logo.webp'));T.fromTo(lg,{y:-260},{y:0,duration:.5,ease:'back.out(1.5)'},S.a+.15);ticks.push(t=>{lg.style.visibility=t>=S.a&&t<S.f?'visible':'hidden'});
+el($,'').id='gr';
+const ready=Promise.all([...loads,document.fonts.load('400 50px Shrik'),document.fonts.load('600 50px Bri'),document.fonts.load('800 50px Bri','₹')]);
+function seek(t){T.seek(t,false);ticks.forEach(f=>f(t))}
+</script>
