@@ -1,0 +1,97 @@
+<!doctype html><meta charset=utf-8><title>BigScoop craving posters</title>
+<style>
+@font-face{font-family:Shrik;src:url(fonts/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2)}
+@font-face{font-family:Bri;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2);unicode-range:U+20B9}
+*{box-sizing:border-box;margin:0}body{background:#999;font-family:Bri;font-weight:600}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:30px}
+.l,.f,.b{position:absolute}.l{line-height:1.16}
+.n{font-family:Shrik;font-weight:400;line-height:1;white-space:nowrap}.p{font-weight:800;line-height:.9;letter-spacing:-.045em;white-space:nowrap}
+.b{border-radius:34px;overflow:hidden}
+.f{filter:saturate(1.12) contrast(1.05) drop-shadow(0 16px 14px #2008004d)}
+.band{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.1}
+.dr{position:absolute;left:0;top:0;filter:drop-shadow(0 10px 8px #20080040);z-index:1}
+.st{position:absolute;filter:blur(7px);opacity:.6;z-index:6}
+</style><body><script>
+// The ₹399 name can be swapped: posters.html?hm=Happy%20Combo
+const HM=new URLSearchParams(location.search).get('hm')||'Happy Meal';
+const I=n=>`img/${n}.webp`;
+// appetite palette, taken from the food: tomato, cheese, chocolate, taro, mint, cream
+const RED='#cf2f1c',REDL='#ef5a35',CHZ='#ffc23d',MAN='#ffa51f',MANL='#ffcb5c',CHO='#45190f',CHOL='#8a4123',TAR='#5b2fa0',TARL='#8a5bd0',MIN='#067a68',MINL='#1fb394',CRM='#fff2d9';
+const glow=(c,l,x=50,y=48,r=48)=>`radial-gradient(circle at ${x}% ${y}%,${l} 0,${c} ${r}%)`;
+const F=(n,cx,by,h,rot=0,z=2)=>`<img class=f src=${I(n)} style="height:${h}px;left:${cx}px;top:${by-h}px;transform:translateX(-50%) rotate(${rot}deg);z-index:${z}">`;
+const X=(x,y,fs,h,c,st='',k='')=>`<div class="l ${k}" style="left:${x}px;top:${y}px;font-size:${fs}px;color:${c};z-index:7;${st}">${h}</div>`;
+const N=(x,y,fs,h,c,st='')=>X(x,y,fs,h,c,'line-height:1;'+st,'n'), P=(x,y,fs,v,c)=>X(x,y,fs,'₹'+v,c,'line-height:.9','p');
+const mid=(cx,y,w,fs,h,c)=>X(cx-w/2,y,fs,h,c,`width:${w}px;text-align:center`);
+const ctr='width:1080px;text-align:center;';
+const logo=(x,y,w)=>`<img src=${I('logo')} style="position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:8">`;
+// melting edge: y of the edge, then drips [x, half width, length]
+const melt=(y,ds,c,hi)=>{let d=`M0 -20H1080V${y}`;[...ds].sort((a,b)=>b[0]-a[0]).forEach(([x,w,l])=>{const k=w*.9;d+=`H${x+w+k}Q${x+w} ${y} ${x+w} ${y+k}V${y+l}A${w} ${w} 0 0 1 ${x-w} ${y+l}V${y+k}Q${x-w} ${y} ${x-w-k} ${y}`});d+='H0Z';
+ const g=ds.map(([x,w,l])=>l>w*1.7?`<path d="M${x-w*.45} ${y+l*.45}V${y+l*.92}"/>`:'').join('');
+ return `<svg class=dr width=1080 height=1350><path d="${d}" fill="${c}"/><g stroke="${hi}" stroke-width=9 stroke-linecap=round opacity=.75>${g}</g></svg>`};
+const top_=(c,hi='#fff',v=0)=>melt(168,v?[[70,30,72],[190,22,34],[330,26,54],[745,24,46],[880,32,76],[1005,22,38]]:[[95,26,48],[215,32,76],[345,20,30],[735,28,64],[860,20,32],[985,30,74]],c,hi)+logo(390,34,300);
+const steam=(x,y,h)=>`<svg class=st style="left:${x-60}px;top:${y-h}px" width=120 height=${h} viewBox="0 0 120 200" preserveAspectRatio=none fill=none stroke=#fff stroke-width=11 stroke-linecap=round><path d="M35 195C5 150 65 120 35 75S45 20 35 5M80 195C50 155 110 125 80 85S92 40 82 20"/></svg>`;
+const arrow='<svg width=70 height=34 viewBox="0 0 64 30" fill=none stroke=currentColor stroke-width=6 stroke-linecap=round stroke-linejoin=round style="vertical-align:-2px;margin-left:14px"><path d="M3 15H59M47 4L59 15L47 26"/></svg>';
+const pin='<svg width=34 height=42 viewBox="0 0 34 42" style="vertical-align:-7px;margin-right:12px"><path fill=currentColor fill-rule=evenodd d="M17 1A16 16 0 0 0 1 17C1 28 17 41 17 41S33 28 33 17A16 16 0 0 0 17 1ZM17 10.500A6.500 6.500 0 1 1 17 23.500A6.500 6.500 0 1 1 17 10.500Z"/></svg>';
+const band=(a,bg,c,h=140)=>`<div class=band style="height:${h}px;background:${bg};color:${c};z-index:9"><div style="font-size:50px;font-weight:800;letter-spacing:-.02em">${a}</div><div style="font-size:32px">${pin}BigScoop Café, Shivamogga</div></div>`;
+const s=(bg,h)=>document.body.insertAdjacentHTML('beforeend',`<div class=s style="background:${bg}">${h}</div>`);
+const list=(a,x,y,fs,c,w=600)=>X(x,y,fs,a.map((t,i)=>`<div style="display:flex;gap:.35em;margin-bottom:.22em"><span style="font-weight:800;width:.7em;opacity:${i?1:0}">+</span><span>${t}</span></div>`).join(''),c,`width:${w}px;line-height:1.14`);
+const head=(n,t,c,tc)=>N(0,296,112,n,c,ctr)+X(0,416,44,t,tc,ctr+'font-weight:500');
+
+// 1 cover
+s(glow(RED,REDL,50,62,52),top_(CHZ,'#fff3c4')+
+ N(0,300,138,'What are you<br>craving?',CRM,ctr+'line-height:.95')+
+ F('d1',140,1085,470,-7)+F('d7',925,1075,500,6)+F('f4',540,1080,500)+F('f5a',330,1195,420,-4,4)+F('f1',655,1200,385,0,5)+F('f9',935,1205,290,4,6)+F('fries',115,1210,250,-6,5)+steam(625,905,170)+
+ `<div class=band style="height:140px;background:${CHZ};color:${CHO};z-index:9;font-size:50px;font-weight:800;letter-spacing:-.02em"><div>Swipe. It gets tastier ${arrow}</div></div>`);
+
+// 2 ₹499
+s(glow(RED,REDL,50,54,46),top_(CHZ,'#fff3c4',1)+head('Treat Treasure','Cheesy, crunchy, chilled and sweet',CRM,'#ffe0a8')+
+ F('d1',78,870,350,-7)+F('d7',228,880,370,-3)+F('f4',510,845,350)+F('f5a',345,920,330,-3,4)+F('f1',610,925,300,0,5)+F('f9',905,865,330,4,3)+F('brownie',945,930,140,0,6)+F('fries',170,930,185,-4,5)+steam(590,690,130)+
+ P(56,972,176,499,CHZ)+X(62,1142,34,'4 items, about ₹125 each',CRM)+
+ list(['Milk boba, popping boba<br>or milkshake','Any 1 fry item','Pizza, burger or ramen','Ice cream scoop or brownie'],510,950,37,CRM,560)+
+ band('Craving it? Come in today',CHZ,CHO));
+
+// 3 ₹399
+s(glow(MAN,'#ffdc86',50,54,48),top_(CHO,'#a3593a')+`<div style="position:absolute;left:366px;top:16px;width:348px;height:146px;border-radius:30px;background:${CRM};z-index:7"></div>`+head(HM,'Burger in one hand, shake in the other',CHO,'#6b2a14')+
+ F('d7',195,915,420,-5,3)+F('f4',655,850,350)+F('f5a',500,925,400,-2,4)+F('f1',765,925,290,0,5)+F('fries',955,905,270,7,3)+steam(745,690,120)+
+ P(56,972,176,399,'#b3200f')+X(62,1142,34,'3 items, ₹133 each',CHO)+
+ list(['Milkshake or sundae','French fries, salted<br>or peri peri','Pizza, burger or ramen'],510,980,42,CHO,560)+
+ band('Hungry now? Come in today',CHO,CRM));
+
+// 4 ₹299
+s(glow(CHO,CHOL,50,54,50),top_(CHZ,'#fff3c4',1)+head('Quick Treat','One hot sip, one crispy bite',CRM,'#ffd28a')+
+ F('hotchoc',265,765,275,-3)+F('d8',345,930,285,3,4)+F('shots',790,800,310,0,3)+F('rings',830,930,240,0,5)+
+ P(56,972,176,299,CHZ)+X(62,1142,34,'2 items, 1 from each',CRM)+
+ list(['Hot chocolate or coffee,<br>any from the series','Onion rings or<br>potato cheese shots'],510,972,42,CRM,560)+
+ band('Warm up with us today',CHZ,CHO));
+
+// 5 ₹199
+s(glow(TAR,TARL,50,54,50),top_('#ffc9d6','#fff')+head('Dual Deal','One creamy, one fizzy, one friend',CRM,'#ffd3de')+
+ F('d1',350,945,455,-7,3)+F('d6',730,945,455,7,3)+
+ `<svg style="position:absolute;left:492px;top:690px;z-index:6" width=96 height=96 viewBox="0 0 52 52"><circle cx=26 cy=26 r=26 fill="${CHZ}"/><path d="M26 14V38M14 26H38" stroke="${CHO}" stroke-width=6 stroke-linecap=round /></svg>`+
+ P(56,972,176,199,CHZ)+X(62,1142,34,'2 drinks, about ₹100 each',CRM)+
+ list(['1 milk boba','1 fizz'],560,990,64,CRM,480)+
+ band('Grab a friend, come today',CHZ,CHO));
+
+// 6 ₹79
+s(glow(MIN,MINL,50,54,50),top_(CRM,'#fff',1)+head('Solo Sips','Ice-cold, and you don’t have to share',CRM,'#c9f5e4')+
+ [[150,'mosambi',-3],[410,'litchi',2],[670,'peach',-2],[930,'lemontea',3]].map(([x,n,r])=>F(n,x,925,430,r)).join('')+
+ P(56,972,200,79,CHZ)+X(62,1152,34,'Any 1 drink',CRM)+
+ X(450,972,46,'Cool mosambi<br>Litchi<br>Peach iced tea<br>Lemon iced tea',CRM,'line-height:1.2')+
+ band('Thirsty? Come in today',CHZ,CHO));
+
+// 7 all offers
+const card=(x,y,c,l,n,p,body,food,by=150,tc=CRM,pc=CHZ)=>`<div class=b style="left:${x}px;top:${y}px;width:506px;height:252px;background:${glow(c,l,78,55,62)}">`+N(24,17,46,n,tc)+P(22,70,82,p,pc)+X(24,by,26,body,tc,'line-height:1.13')+food+'</div>';
+s(CRM,melt(640,[[60,20,24],[175,24,38],[300,18,20],[455,22,34],[600,18,22],[735,24,38],[880,20,24],[1010,24,34]],RED,'#ff8a5e')+
+ `<div style="position:absolute;left:0;top:0;width:1080px;height:640px;background:${glow(RED,REDL,76,62,46)};z-index:1"></div>`+
+ `<div style="position:absolute;left:40px;top:36px;width:300px;height:128px;border-radius:28px;background:${CRM};z-index:7"></div>`+logo(56,50,268)+
+ N(372,38,72,'What are you<br>craving?',CRM,'width:668px;text-align:right;line-height:1')+
+ N(50,206,70,'Treat Treasure',CRM)+P(48,300,124,499,CHZ)+X(342,314,32,'4 items,<br>about ₹125 each',CRM)+
+ list(['Milk boba, popping boba or milkshake','Any 1 fry item','Pizza, burger or ramen','Ice cream scoop or brownie'],40,442,30,CRM,600)+
+ F('d7',668,530,245,-5,3)+F('f4',825,500,290,0,2)+F('f9',990,480,215,4,3)+F('f5a',730,632,255,-3,4)+F('f1',890,636,225,0,5)+F('brownie',1010,620,88,0,6)+F('fries',630,636,140,-5,5)+steam(872,462,90)+
+ card(28,706,MAN,'#ffd77a',HM,399,'Milkshake or sundae<br>+ French fries<br>+ pizza, burger or ramen',F('d7',372,218,148,-4)+F('f5a',458,226,152,2,3)+F('fries',412,242,92,0,4),150,CHO,'#b3200f')+
+ card(546,706,CHO,CHOL,'Quick Treat',299,'Hot chocolate or coffee<br>+ onion rings or<br>potato cheese shots',F('hotchoc',412,146,104,-2)+F('shots',378,238,90,0,3)+F('rings',448,240,62,0,4))+
+ card(28,972,TAR,TARL,'Dual Deal',199,'1 milk boba<br>+ 1 fizz',F('d1',340,238,212,-4)+F('d6',440,238,212,4,3),164)+
+ card(546,972,MIN,MINL,'Solo Sips',79,'Cool mosambi, litchi, peach<br>iced tea or lemon iced tea',F('mosambi',292,156,110)+F('litchi',352,156,110)+F('peach',412,156,110)+F('lemontea',470,156,110),172)+
+ band('Craving it? Come in today',CHZ,CHO,112));
+</script>
